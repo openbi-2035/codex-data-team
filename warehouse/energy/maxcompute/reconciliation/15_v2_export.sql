@@ -3,4 +3,4 @@ SELECT biz_day AS `day`, zone_code AS `zone`, event_cnt AS events, device_cnt AS
        paired_slot_cnt AS paired, missing_slot_cnt AS missing, zero_slot_cnt AS `zero`,
        matched_energy_wh AS matched_wh, run_seconds, wh_per_hour, pair_rate
 FROM ads_energy_zone_dashboard_1d
-WHERE snap='${snap}';
+WHERE pt='${bizdate}';

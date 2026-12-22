@@ -136,7 +136,7 @@ flowchart TB
 
 ### 3.2 完整物理表清单
 
-以下行数取自本地适配执行，逻辑键均限定在同一个 snap 分区。
+以下行数取自本地适配执行，逻辑键均限定在同一个 pt 分区。
 
 | 表 | 一行含义与唯一条件 | V2 输入下的实测行数 |
 | --- | --- | ---: |
@@ -198,7 +198,7 @@ flowchart TB
 [08_efficiency.sql](../../../warehouse/energy/maxcompute/etl/08_efficiency.sql) 先由两个上游节点将电量和时长分别汇总至设备时段，再按相同资产、时段和输入快照进行关联。
 
 ```sql
-INSERT OVERWRITE TABLE dws_energy_device_efficiency_1d PARTITION (snap='${snap}')
+INSERT OVERWRITE TABLE dws_energy_device_efficiency_1d PARTITION (pt='${bizdate}')
 SELECT e.asset_id, e.slot_utc, e.biz_day, e.zone_code,
        e.event_cnt, e.energy_wh, e.peak_energy_wh, r.run_seconds,
        CASE WHEN r.run_seconds > 0 THEN 1 ELSE 0 END AS is_paired,
@@ -207,8 +207,8 @@ SELECT e.asset_id, e.slot_utc, e.biz_day, e.zone_code,
        CASE WHEN r.run_seconds > 0 THEN e.energy_wh ELSE 0 END AS matched_energy_wh
 FROM dws_energy_device_slot_1d e
 LEFT JOIN dws_runtime_device_slot_1d r
-  ON e.asset_id=r.asset_id AND e.slot_utc=r.slot_utc AND r.snap='${snap}'
-WHERE e.snap='${snap}';
+  ON e.asset_id=r.asset_id AND e.slot_utc=r.slot_utc AND r.pt='${bizdate}'
+WHERE e.pt='${bizdate}';
 ```
 
 运行时长为空时保留电量行，标记 is_missing。零秒行标记 is_zero，只有正秒时段的电量进入 matched_energy_wh。
@@ -330,16 +330,16 @@ python3 -B tools/codex-team/test_integration.py
 
 | 参数 | 示例值 | 用途 |
 | --- | --- | --- |
-| snap | energy_v2_trial01 | 独立测试快照 |
+| bizdate | 20260402 | 快照分区 pt 的取值（yyyyMMdd） |
 | assets_rows | 2 | 设备映射预期行数 |
 | zones_v2_rows | 3 | 历史区位预期行数 |
 | events_rows | 13 | 电量事件预期行数 |
 | runtime_rows | 10 | 运行片段预期行数 |
 
-V2 输入缺少实际入库日期和连续位点。V3.1 以 snap 静态分区保存同一版本两批输入及其结果。新快照重建时从全量输入选择最新事件，避免跨日更正遗漏旧分区。全量结果可供后续增量实现对照。
+V2 输入缺少实际入库日期和连续位点。V3.1 以 pt 静态分区保存同一版本两批输入及其结果。新快照重建时从全量输入选择最新事件，避免跨日更正遗漏旧分区。全量结果可供后续增量实现对照。
 
 1. 在授权的隔离开发项目核对同名表、类型版本、DECIMAL 2.0 支持和资源，依次执行两份 DDL。
-2. 用样例生成程序生成四条装载语句，所有节点指定同一 snap。00_snapshot 另设置四个来源行数，先核对清单与来源版本。
+2. 用样例生成程序生成四条装载语句，所有节点配置 `bizdate=$bizdate`，按 `pt='${bizdate}'` 读写同一快照。00_snapshot 另设置四个来源行数，先核对清单与来源版本。
 3. 按编号运行节点，同号 DQC 先于 ETL。06 和 07 完成后再运行 08。09 后加工 10，11 依赖 08，12 依赖 06、07、08。
 4. 运行 13、14 检查结果，再通过 15 导出进行逐字段核对。仅向消费者提供已验收的完整快照。避免并发覆盖同一分区，保留上一个可用快照以便恢复。
 

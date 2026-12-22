@@ -4,7 +4,7 @@
 
 ## 来源与明细
 
-2026-12-22 根据 V2 四个 CSV 表头、全量合成行及 src/model.py 核对。ODS 业务列按以下顺序原样落为 STRING，均必填。snap 为所有表共有的 STRING 分区，由装载者指定，贯穿整次运行。下游标识、时刻、日期及枚举均为 STRING，整数为 BIGINT。字段的物理排列以 [DDL](../../../warehouse/energy/maxcompute/ddl/) 为准。
+2026-12-22 根据 V2 四个 CSV 表头、全量合成行及 src/model.py 核对。ODS 业务列按以下顺序原样落为 STRING，均必填。`pt` 为所有表共有的 STRING 分区，取调度参数 `${bizdate}`（yyyyMMdd），贯穿整次运行。下游标识、时刻、日期及枚举均为 STRING，整数为 BIGINT。字段的物理排列以 [DDL](../../../warehouse/energy/maxcompute/ddl/) 为准。
 
 | 文件及 ODS 列 | 节点 | 目标字段与转换 |
 | --- | --- | --- |

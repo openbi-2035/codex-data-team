@@ -1,11 +1,11 @@
 WITH instants AS (
-    SELECT start_utc AS ts_utc, 0 AS is_slot FROM ods_device_zone_df WHERE snap = '${snap}'
+    SELECT start_utc AS ts_utc, 0 AS is_slot FROM ods_device_zone_df WHERE pt = '${bizdate}'
     UNION ALL
-    SELECT end_utc, 0 FROM ods_device_zone_df WHERE snap = '${snap}'
+    SELECT end_utc, 0 FROM ods_device_zone_df WHERE pt = '${bizdate}'
     UNION ALL
-    SELECT ts_utc, 1 FROM ods_energy_meter_event_di WHERE snap = '${snap}'
+    SELECT ts_utc, 1 FROM ods_energy_meter_event_di WHERE pt = '${bizdate}'
     UNION ALL
-    SELECT ts_utc, 1 FROM ods_device_runtime_di WHERE snap = '${snap}'
+    SELECT ts_utc, 1 FROM ods_device_runtime_di WHERE pt = '${bizdate}'
 )
 SELECT 'INVALID_UTC' AS issue, ts_utc AS bad_key
 FROM instants
@@ -25,13 +25,13 @@ WHERE ts_utc IS NULL OR LENGTH(ts_utc) <> 20
 UNION ALL
 SELECT 'INVALID_ASSET', asset
 FROM ods_device_asset_df
-WHERE snap = '${snap}'
+WHERE pt = '${bizdate}'
   AND (COALESCE(TRIM(gateway),'') = '' OR COALESCE(TRIM(meter),'') = '' OR COALESCE(TRIM(asset),'') = '')
 UNION ALL
 SELECT 'DUPLICATE_SOURCE', gateway
-FROM ods_device_asset_df WHERE snap = '${snap}'
+FROM ods_device_asset_df WHERE pt = '${bizdate}'
 GROUP BY gateway, meter HAVING COUNT(1) > 1
 UNION ALL
 SELECT 'DUPLICATE_ASSET', asset
-FROM ods_device_asset_df WHERE snap = '${snap}'
+FROM ods_device_asset_df WHERE pt = '${bizdate}'
 GROUP BY asset HAVING COUNT(1) > 1;

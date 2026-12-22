@@ -1,4 +1,4 @@
-INSERT OVERWRITE TABLE ads_energy_zone_dashboard_1d PARTITION (snap='${snap}')
+INSERT OVERWRITE TABLE ads_energy_zone_dashboard_1d PARTITION (pt='${bizdate}')
 SELECT biz_day, zone_code, event_cnt, device_cnt, energy_wh, peak_energy_wh,
        CASE WHEN energy_wh > 0 THEN
            CAST(ROUND(CAST(peak_energy_wh AS DECIMAL(30,10)) / energy_wh, 6) AS DECIMAL(30,6))
@@ -11,4 +11,4 @@ SELECT biz_day, zone_code, event_cnt, device_cnt, energy_wh, peak_energy_wh,
            CAST(ROUND(CAST(paired_slot_cnt AS DECIMAL(30,10)) / slot_cnt, 6) AS DECIMAL(30,6))
        END AS pair_rate
 FROM dws_energy_zone_1d
-WHERE snap='${snap}';
+WHERE pt='${bizdate}';

@@ -36,4 +36,4 @@ python3 -B tests/energy/fixture.py
 
 4 月 1 日 A01 从 North 移至 South，分区设备数相加为 3，全区按设备去重为 2。全期 1850 Wh 中只有 1250 Wh 对应正运行秒数，400 Wh 对应零秒、200 Wh 缺测。查看单位运行小时电量时应同时查看配对率。
 
-按日区取数时同时排除两个 ALL，按日全区取 zone_code='ALL' 且 biz_day<>'ALL'，全期取双 ALL。所有读取均指定同一已验收的 snap。任意日期范围的设备数和比率从时段层重新计算。
+按日区取数时同时排除两个 ALL，按日全区取 zone_code='ALL' 且 biz_day<>'ALL'，全期取双 ALL。所有读取均使用 `pt='${bizdate}'` 指定同一已验收快照。任意日期范围的设备数和比率从时段层重新计算。

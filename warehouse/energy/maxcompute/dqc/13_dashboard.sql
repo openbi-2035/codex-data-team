@@ -1,6 +1,6 @@
 SELECT biz_day, zone_code, 'invalid_metrics' AS issue_code
 FROM ads_energy_zone_dashboard_1d
-WHERE snap='${snap}' AND (
+WHERE pt='${bizdate}' AND (
     slot_cnt <> paired_slot_cnt + missing_slot_cnt + zero_slot_cnt
     OR device_cnt > slot_cnt OR slot_cnt > event_cnt
     OR peak_energy_wh > energy_wh OR matched_energy_wh > energy_wh
@@ -14,6 +14,6 @@ WHERE snap='${snap}' AND (
 UNION ALL
 SELECT biz_day, zone_code, 'duplicate_scope' AS issue_code
 FROM ads_energy_zone_dashboard_1d
-WHERE snap='${snap}'
+WHERE pt='${bizdate}'
 GROUP BY biz_day, zone_code
 HAVING COUNT(*) > 1;

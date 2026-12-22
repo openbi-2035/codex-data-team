@@ -1,10 +1,10 @@
 WITH raw_events AS (
     SELECT `batch` AS batch_id, gateway, meter, event_id, op, ts_utc, rev, wh
-    FROM ods_energy_meter_event_di WHERE snap = '${snap}'
+    FROM ods_energy_meter_event_di WHERE pt = '${bizdate}'
 )
 SELECT 'INVALID_EVENT' AS issue, e.event_id AS bad_key
 FROM raw_events e
-LEFT JOIN (SELECT gateway_id, meter_id FROM dim_device_asset_df WHERE snap = '${snap}') a
+LEFT JOIN (SELECT gateway_id, meter_id FROM dim_device_asset_df WHERE pt = '${bizdate}') a
   ON e.gateway = a.gateway_id AND e.meter = a.meter_id
 WHERE a.gateway_id IS NULL OR COALESCE(TRIM(e.event_id),'') = ''
    OR COALESCE(e.batch_id,'') NOT IN ('1','2') OR COALESCE(e.op,'') NOT IN ('U','D')

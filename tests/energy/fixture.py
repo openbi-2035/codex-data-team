@@ -26,7 +26,7 @@ def seed_sql(name, table):
             raise ValueError(name)
         columns = [f"'{v}' AS `{k}`" for k, v in zip(fields, row, strict=True)]
         queries.append('SELECT ' + ', '.join(columns))
-    return "INSERT OVERWRITE TABLE " + table + " PARTITION (snap='${snap}')\n" + '\nUNION ALL\n'.join(queries) + ';'
+    return "INSERT OVERWRITE TABLE " + table + " PARTITION (pt='${bizdate}')\n" + '\nUNION ALL\n'.join(queries) + ';'
 
 
 if __name__ == '__main__':
