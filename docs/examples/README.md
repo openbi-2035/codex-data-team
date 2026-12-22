@@ -36,3 +36,5 @@
 ## 可运行的离线案例
 
 [设备能耗 V1 设计](../codex-team/tasks/general/meter-energy-e2e/design.md)覆盖版本、历史归属与重建。[V2 接口](../codex-team/tasks/general/meter-energy-v2/interface.md)及[扩展报告](../codex-team/tasks/general/meter-energy-v2/report.md)覆盖多事实聚合、指标和迁移。源码、输入和证据保留在原任务目录，V2 迁移依赖 V1。运行命令见[项目首页](../../README.md)。
+
+[设备能耗 V3.0 与 V3.1](energy/README.md)给出字段血缘、历史关联、MaxCompute 建表与加工 SQL、DataWorks 参数及本地回归步骤。

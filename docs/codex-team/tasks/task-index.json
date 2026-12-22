@@ -16,6 +16,14 @@
     "blockers": []
   },
   {
+    "task_id": "meter-energy-v3",
+    "entry": "general/meter-energy-v3/task.md",
+    "status": "completed",
+    "stage": "V3.0 建模与 V3.1 离线验收完成",
+    "next_action": "后续按授权开展调度集成和云端 DEV 验证",
+    "blockers": []
+  },
+  {
     "task_id": "warehouse-agent-rules",
     "entry": "general/warehouse-agent-rules/task.md",
     "status": "completed",

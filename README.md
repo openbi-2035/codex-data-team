@@ -32,6 +32,8 @@ codex-data-team/
 │   ├── platforms/                物理设计与平台适配
 │   ├── examples/                 合成契约与案例导航
 │   └── codex-team/               协作流程、任务记录与验收证据
+├── warehouse/energy/maxcompute/  设备能耗 DDL、ETL 与对账
+├── tests/energy/                 V3 离线 SQL 验证
 └── tools/codex-team/             配置校验、任务索引与集成测试
 ```
 
@@ -93,6 +95,10 @@ ODS 保存来源记录和接入边界。DWD 按业务过程记录事实，DIM �
 总体达标率保持不变。核对分组计数才能发现归属错误。更多复算条件见[建模边界样例](docs/examples/checks.md)。
 
 ### 设备能耗数仓
+
+[V3.0 模型与字典](docs/examples/energy/README.md) · [V3.1 MaxCompute SQL 与 DataWorks 试跑说明](warehouse/energy/maxcompute/README.md)
+
+V3 使用 V2 的四份合成输入，按快照重建 16 张表。运行 `python3 -B tests/energy/verify.py` 可在 SQLite 适配层核对区域日报、设备日报、异常明细、重放和输入质量。
 
 | 案例 | 验证内容 | 入口 |
 | --- | --- | --- |
