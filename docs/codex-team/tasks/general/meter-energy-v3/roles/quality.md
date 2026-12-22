@@ -1,6 +1,6 @@
 # 独立验收记录
 
-2026-12-22 10:32 UTC+8，quality（v3review），契约 3，被验版本 energy-v3.1，总控记录。独立只读复核 [V3 模型](../../../../../examples/energy/model.md)、[加工 SQL](../../../../../../warehouse/energy/maxcompute/etl/) 与 V2 两批合成输入。
+2026-12-22 10:32 UTC+8，quality（v3review），契约 3，被验版本 energy-v3.1，总控记录。独立只读复核 [V3 模型](../../../../../../warehouse/energy/model.md)、[加工 SQL](../../../../../../warehouse/energy/maxcompute/etl/) 与 V2 两批合成输入。
 
 - 静态审查通过。跨网关同号事件分别保留，09:00Z 的 350 Wh 归 South，跨日更正的 600 Wh 归 4 月 2 日，删除事件未恢复。
 - 独立运行 V2 的 model.py 和 metrics.py，重新计算日区、日全区、全期。V2 和 V3 兼容结果分别与 expected.csv 的 7 行 15 列一致。7 时段、2 台设备、1850 Wh、峰段 950 Wh、配对 4/7，1250 × 3600 / 2850 得 1578.947368 Wh/运行小时。

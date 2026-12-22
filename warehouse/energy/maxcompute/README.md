@@ -1,6 +1,6 @@
 # V3.1 · DataWorks 与 MaxCompute 开发说明
 
-[模型与键](../../../docs/examples/energy/model.md) · [字典](../../../docs/examples/energy/dictionary.md) · [本地测试](../../../tests/energy/verify.py)
+[模型与键](../model.md) · [字典](../dictionary.md) · [本地测试](../../../tests/energy/verify.py)
 
 本目录提供 ODPS SQL 节点源文件。以完整合成快照重建一次两日结果，便于对照增量实现。未绑定任何工作空间。仅在明确授权的隔离开发项目内试跑，检查同名表结构与分区，已有表的结构差异不会由 IF NOT EXISTS 修复。
 

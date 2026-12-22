@@ -1,6 +1,6 @@
 # V3.0 逻辑与物理模型
 
-[案例入口](README.md) · [字段血缘](dictionary.md) · [上游 DDL](../../../warehouse/energy/maxcompute/ddl/01_source.sql) · [汇总与应用 DDL](../../../warehouse/energy/maxcompute/ddl/02_serving.sql)
+[案例入口](README.md) · [字段血缘](dictionary.md) · [上游 DDL](maxcompute/ddl/01_source.sql) · [汇总与应用 DDL](maxcompute/ddl/02_serving.sql)
 
 ## 业务过程与维度总线矩阵
 

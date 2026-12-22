@@ -6,7 +6,7 @@
 
 ## 交付与验收
 
-[模型与字段契约](../../../../examples/energy/README.md) · [MaxCompute 工程](../../../../../warehouse/energy/maxcompute/README.md) · [回归入口](../../../../../tests/energy/verify.py) · [验收结论](acceptance.md)
+[模型与字段契约](../../../../../warehouse/energy/README.md) · [MaxCompute 工程](../../../../../warehouse/energy/maxcompute/README.md) · [回归入口](../../../../../tests/energy/verify.py) · [验收结论](acceptance.md)
 
 2026-12-22 10:25–10:33 UTC+8。总控按源文件核实字段与粒度，工程师交付上游后，总控合并下游、快照完整性、对账与样例。10:32 交 quality 独立复核。采用快照分区全量覆盖，时段与日期按需派生。输入变更时需同步复核边界和预期，不能把本地适配测试作为 MaxCompute 实测。
 

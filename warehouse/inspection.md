@@ -1,6 +1,6 @@
-# 参考案例
+# 日达标率与历史归属
 
-[架构入口](../architecture/README.md) · [建模边界样例](checks.md) · [数据契约模板](../architecture/contract.md)
+[案例目录](README.md) · [架构入口](../docs/architecture/README.md) · [建模边界样例](checks.md) · [数据契约模板](../docs/architecture/contract.md)
 
 ## 合成契约示例 · 日达标率 v1
 
@@ -32,9 +32,3 @@
 | 重放更正批次 | 0/1 | 10/11 | 10/12，83.33% |
 
 核对每个事件只命中一个区间，受影响分组同时重算。仅核对全局达标率会遗漏历史归属错误。
-
-## 可运行的离线案例
-
-[设备能耗 V1 设计](../codex-team/tasks/general/meter-energy-e2e/design.md)覆盖版本、历史归属与重建。[V2 接口](../codex-team/tasks/general/meter-energy-v2/interface.md)及[扩展报告](../codex-team/tasks/general/meter-energy-v2/report.md)覆盖多事实聚合、指标和迁移。源码、输入和证据保留在原任务目录，V2 迁移依赖 V1。运行命令见[项目首页](../../README.md)。
-
-[设备能耗 V3.0 与 V3.1](energy/README.md)给出字段血缘、历史关联、MaxCompute 建表与加工 SQL、DataWorks 参数及本地回归步骤。

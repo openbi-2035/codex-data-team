@@ -1,5 +1,13 @@
 [
   {
+    "task_id": "example-layout",
+    "entry": "general/example-layout/task.md",
+    "status": "completed",
+    "stage": "案例目录与项目入口已分离",
+    "next_action": "新增案例时更新案例目录",
+    "blockers": []
+  },
+  {
     "task_id": "meter-energy-e2e",
     "entry": "general/meter-energy-e2e/task.md",
     "status": "completed",

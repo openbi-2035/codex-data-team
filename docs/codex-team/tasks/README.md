@@ -8,6 +8,7 @@
 
 | 任务与入口 | 状态 | 当前阶段 | 阻塞项 | 下一步 |
 | --- | --- | --- | --- | --- |
+| [example-layout](general/example-layout/task.md) | completed | 案例目录与项目入口已分离 |  | 新增案例时更新案例目录 |
 | [meter-energy-e2e](general/meter-energy-e2e/task.md) | completed | 本地独立验收通过 |  | 口径或实现变化后复验 |
 | [meter-energy-v2](general/meter-energy-v2/task.md) | completed | 离线独立验收通过 |  | 变更契约或实现后复验 |
 | [meter-energy-v3](general/meter-energy-v3/task.md) | completed | V3.0 建模与 V3.1 离线验收完成 |  | 后续按授权开展调度集成和云端 DEV 验证 |

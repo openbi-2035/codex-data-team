@@ -1,6 +1,6 @@
 # 指标体系与汇总
 
-[架构入口](../architecture/README.md) · [参考案例](../examples/README.md)
+[架构入口](../architecture/README.md) · [参考案例](../../warehouse/README.md)
 
 ## 指标字典
 

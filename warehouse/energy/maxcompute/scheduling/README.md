@@ -1,6 +1,6 @@
 # V3.2 · 设备能耗 DataWorks 调度集成
 
-[案例与字段契约](../../../../docs/examples/energy/README.md) · [节点定义](workflow.json) · [编译器](../../../../tools/energy/schedule.py) · [运行与补数](runbook.md) · [调度测试](../../../../tests/energy/verify_schedule.py)
+[案例与字段契约](../../README.md) · [节点定义](workflow.json) · [编译器](../../../../tools/energy/schedule.py) · [运行与补数](runbook.md) · [调度测试](../../../../tests/energy/verify_schedule.py)
 
 在 V3.1 四张 ODS 完整快照就绪后启动。上游提供电量、片段、映射和历史区位，日调度还依赖独立的输入清单。服务端读取通过验收的 pt。V3.2 交付仓库内的 FlowSpec 1.1.0 模板、参数、节点 SQL 和离线验证。未创建云端工作流。模板中的工作空间绑定需要在 V3.3 核实。
 

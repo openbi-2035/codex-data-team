@@ -2,7 +2,7 @@
 
 [案例首页](README.md) · [交付成果、本地集成测试与独立验收](delivery-and-acceptance.md)
 
-本文记录从 V2 合成案例推导出的完整设计方案，覆盖业务需求、模型、SQL 示例、调度、增量和实施顺序。第八章使用业务日分区 `ds` 演示日增量设计。V3.1 实际工程按完整输入快照 `pt` 重建，日期和时段直接派生。运行现有案例时使用[工程说明](../../../warehouse/energy/maxcompute/README.md)和[实际字段字典](dictionary.md)。
+本文记录从 V2 合成案例推导出的完整设计方案，覆盖业务需求、模型、SQL 示例、调度、增量和实施顺序。第八章使用业务日分区 `ds` 演示日增量设计。V3.1 实际工程按完整输入快照 `pt` 重建，日期和时段直接派生。运行现有案例时使用[工程说明](maxcompute/README.md)和[实际字段字典](dictionary.md)。
 
 ## 一、从业务需求开始设计数仓
 
@@ -142,10 +142,10 @@ flowchart TB
 
 | 表名 | 名称 | 数据粒度 | 来源 |
 | --- | --- | --- | --- |
-| ods_device_asset_df | 设备映射原始表 | 每个网关设备一行 | [assets.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/assets.csv) |
-| ods_device_zone_df | 设备区位历史原始表 | 每个设备有效区间一行 | [zones_v2.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/zones_v2.csv) |
-| ods_energy_meter_event_di | 用电事件原始表 | 每次事件投递一行 | [events.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/events.csv) |
-| ods_device_runtime_di | 运行时长原始表 | 每次运行片段投递一行 | [runtime.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/runtime.csv) |
+| ods_device_asset_df | 设备映射原始表 | 每个网关设备一行 | [assets.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/assets.csv) |
+| ods_device_zone_df | 设备区位历史原始表 | 每个设备有效区间一行 | [zones_v2.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/zones_v2.csv) |
+| ods_energy_meter_event_di | 用电事件原始表 | 每次事件投递一行 | [events.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/events.csv) |
+| ods_device_runtime_di | 运行时长原始表 | 每次运行片段投递一行 | [runtime.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/runtime.csv) |
 
 #### DIM 维度层
 
@@ -187,7 +187,7 @@ flowchart TB
 
 ### 4.1 ODS 用电事件原始表
 
-[events.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/events.csv) 的部分样本如下，时间均为 UTC。
+[events.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/events.csv) 的部分样本如下，时间均为 UTC。
 
 | batch | gateway | event_id | rev | op | meter | ts_utc | wh |
 | ---: | --- | --- | ---: | --- | --- | --- | ---: |
@@ -235,7 +235,7 @@ etl_time 和 ds 是拟增加的元数据。合成输入仅有批次号，V3.1 �
 
 ### 4.3 DIM 设备区位历史维度
 
-`dim_device_zone_his` 按 SCD Type 2 保存区位。以下为 [zones_v2.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/zones_v2.csv) 中 A01 的两个版本。
+`dim_device_zone_his` 按 SCD Type 2 保存区位。以下为 [zones_v2.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/zones_v2.csv) 中 A01 的两个版本。
 
 | asset_id | zone_code | start_time_utc | end_time_utc |
 | --- | --- | --- | --- |
@@ -297,7 +297,7 @@ AND e.event_time_utc <  d.end_time_utc
 
 ### 4.5 DWD 运行片段明细表
 
-`dwd_device_runtime_segment_di` 使用 [runtime.csv](../../codex-team/tasks/general/meter-energy-v2/inputs/runtime.csv)。以 A01 的 08:45 UTC 时段为例。
+`dwd_device_runtime_segment_di` 使用 [runtime.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/runtime.csv)。以 A01 的 08:45 UTC 时段为例。
 
 | asset_id | slot_time_utc | segment_id | run_seconds |
 | --- | --- | --- | ---: |
@@ -389,7 +389,7 @@ DWS 保留分子和分母，在目标统计粒度重新计算比率。V3.1 日�
 
 ### 6.3 实际案例结果
 
-[V2 自检](../../codex-team/tasks/general/meter-energy-v2/src/model.py)提供如下验收基准。
+[V2 自检](../../docs/codex-team/tasks/general/meter-energy-v2/src/model.py)提供如下验收基准。
 
 | 指标 | 结果 |
 | --- | ---: |
@@ -476,7 +476,7 @@ DWS 保留分子和分母，在目标统计粒度重新计算比率。V3.1 日�
 
 ### 8.1 DWS 设备时段用电汇总
 
-节点 `dws_energy_device_slot_1d` 依赖 `dwd_energy_meter_event_di`。先校验同设备同时段的区位唯一性。[V3.1 节点 06](../../../warehouse/energy/maxcompute/etl/06_energy_slot.sql)
+节点 `dws_energy_device_slot_1d` 依赖 `dwd_energy_meter_event_di`。先校验同设备同时段的区位唯一性。[V3.1 节点 06](maxcompute/etl/06_energy_slot.sql)
 
 ```sql
 INSERT OVERWRITE TABLE dws_energy_device_slot_1d
@@ -495,7 +495,7 @@ GROUP BY asset_id, zone_code, slot_time;
 
 ### 8.2 DWS 设备时段运行汇总
 
-节点 `dws_runtime_device_slot_1d` 在运行片段去重后合计时长。汇总后校验秒数在 0 至 900 之间。[V3.1 节点 07](../../../warehouse/energy/maxcompute/etl/07_runtime_slot.sql)
+节点 `dws_runtime_device_slot_1d` 在运行片段去重后合计时长。汇总后校验秒数在 0 至 900 之间。[V3.1 节点 07](maxcompute/etl/07_runtime_slot.sql)
 
 ```sql
 INSERT OVERWRITE TABLE dws_runtime_device_slot_1d
@@ -511,7 +511,7 @@ GROUP BY asset_id, slot_time;
 
 ### 8.3 DWS 设备时段能效汇总
 
-节点 `dws_energy_device_efficiency_1d` 按共同粒度关联两张汇总表，保留缺测时段，区分零时长，并生成分子与分母组件。[V3.1 节点 08](../../../warehouse/energy/maxcompute/etl/08_efficiency.sql)
+节点 `dws_energy_device_efficiency_1d` 按共同粒度关联两张汇总表，保留缺测时段，区分零时长，并生成分子与分母组件。[V3.1 节点 08](maxcompute/etl/08_efficiency.sql)
 
 ```sql
 INSERT OVERWRITE TABLE dws_energy_device_efficiency_1d
@@ -543,7 +543,7 @@ ON e.asset_id = r.asset_id AND e.slot_time = r.slot_time;
 
 ### 8.4 DWS 区域每日汇总
 
-[V3.1 节点 09](../../../warehouse/energy/maxcompute/etl/09_zone.sql) 还覆盖日全区、全期范围。
+[V3.1 节点 09](maxcompute/etl/09_zone.sql) 还覆盖日全区、全期范围。
 
 ```sql
 INSERT OVERWRITE TABLE dws_energy_zone_1d
@@ -569,7 +569,7 @@ GROUP BY zone_code;
 
 ### 8.5 ADS 区域能耗日报
 
-[V3.1 节点 10](../../../warehouse/energy/maxcompute/etl/10_zone_dashboard.sql) 在每个汇总范围独立计算比率。
+[V3.1 节点 10](maxcompute/etl/10_zone_dashboard.sql) 在每个汇总范围独立计算比率。
 
 ```sql
 INSERT OVERWRITE TABLE ads_energy_zone_dashboard_1d
@@ -730,25 +730,24 @@ codex-data-team/
 │   │       ├── scheduling-standard.md
 │   │       ├── maxcompute-standard.md
 │   │       └── deployment-standard.md
-│   ├── examples/
-│   │   └── energy/
-│   │       ├── README.md
-│   │       ├── 01-business-requirements.md
-│   │       ├── 02-domain-design.md
-│   │       ├── 03-bus-matrix.md
-│   │       ├── 04-logical-model.md
-│   │       ├── 05-physical-model.md
-│   │       ├── 06-data-dictionary.md
-│   │       ├── 07-metric-dictionary.md
-│   │       ├── 08-field-lineage.md
-│   │       ├── 09-etl-design.md
-│   │       ├── 10-scheduling-dag.md
-│   │       ├── 11-data-quality.md
-│   │       ├── 12-incremental-design.md
-│   │       └── 13-acceptance.md
 │   └── codex-team/
 ├── warehouse/
 │   └── energy/
+│       ├── README.md
+│       ├── docs/
+│       │   ├── 01-business-requirements.md
+│       │   ├── 02-domain-design.md
+│       │   ├── 03-bus-matrix.md
+│       │   ├── 04-logical-model.md
+│       │   ├── 05-physical-model.md
+│       │   ├── 06-data-dictionary.md
+│       │   ├── 07-metric-dictionary.md
+│       │   ├── 08-field-lineage.md
+│       │   ├── 09-etl-design.md
+│       │   ├── 10-scheduling-dag.md
+│       │   ├── 11-data-quality.md
+│       │   ├── 12-incremental-design.md
+│       │   └── 13-acceptance.md
 │       └── maxcompute/
 │           ├── ddl/
 │           │   ├── ods/
@@ -795,7 +794,7 @@ codex-data-team/
 | 发布准备 | operations | 调度检查、发布清单、恢复方案 |
 | 交付管理 | 总控 | 版本、风险、验收、任务归档 |
 
-按[团队调度规则](../../codex-team/dispatch-rules.md)选择参与角色。后续通过 DataWorks MCP 接入实际元数据与依赖时，须先确认工作空间、项目、环境和授权范围。
+按[团队调度规则](../../docs/codex-team/dispatch-rules.md)选择参与角色。后续通过 DataWorks MCP 接入实际元数据与依赖时，须先确认工作空间、项目、环境和授权范围。
 
 ## 十四、建议的实际实施顺序
 
