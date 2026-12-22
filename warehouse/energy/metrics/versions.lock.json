@@ -1,0 +1,21 @@
+{
+  "contract.json": "184dd74da082c4026f6fab80b5ef7f660145d305927d9af547e1e9f3c29f0247",
+  "definitions/device_cnt/1.0.0.json": "18b0a2d54577fda59688172e46afd2c5544c07014af9f450dffa948d6b8da0b1",
+  "definitions/energy_wh/1.0.0.json": "0bd8f128caa4f7b4839866ebbef0bcbd8d76e50ec5484096cf8a498982050c95",
+  "definitions/event_cnt/1.0.0.json": "013fb0492658a0604da71732f4d48f4441ed227318da2d2de5c7522eed6ccf3e",
+  "definitions/matched_energy_wh/1.0.0.json": "1bad09e83219de9359db7a03b6efc83e358cc00c405f2aea1f4d3c9ad7b191a3",
+  "definitions/missing_slot_cnt/1.0.0.json": "570ae31f23df3c04f3cdd3550ccd74e97145502e6b82b61f4fa892f29d1abffc",
+  "definitions/pair_rate/1.0.0.json": "a56eab9f1fbe69769c2abdce69c91bc6de9325cb9742dc2a08ee9ab013b6bccc",
+  "definitions/paired_slot_cnt/1.0.0.json": "dd7378e0defca23bf157d37434cf25e6fefe7e5394fc5df0de987ca8fd0f7279",
+  "definitions/peak_energy_wh/1.0.0.json": "1426c270bd47268c998536757fe267d640621f5aa365af8dc1e2ac4037d7de48",
+  "definitions/peak_energy_wh/2.0.0.json": "d31887c265cfd8292df6affbd94335f6e0a8a481a77937153a50128fb45a343f",
+  "definitions/peak_share/1.0.0.json": "9f876c83270064a4077eb8569ede9aab1fd20b9cc854462dd0a63904e40966c3",
+  "definitions/peak_share/2.0.0.json": "ddd456fcf20042549f0ae824ae8a7027c4373399aa879194d43d9454f631a14d",
+  "definitions/run_seconds/1.0.0.json": "13de9be215f11ae9d3b1ba32931c5947fc860c8cd2c0524bcb63503e09d06c0d",
+  "definitions/slot_cnt/1.0.0.json": "507785d53f2b630a8c6720fa6366e150d46055ead6a46e89df0aa1233a69474e",
+  "definitions/wh_per_hour/1.0.0.json": "d1553cb39847e1ab3ade88f68f9be6bef9922a188fa5c496fa335f53cd0b9f7c",
+  "definitions/zero_slot_cnt/1.0.0.json": "bcef235831b306463bfeae5da8e41ada232fe9446a8b6f4113023e587c1880b1",
+  "releases/device-1.0.0.json": "13588d42e08595f81a67cc7cb7b5a18c5134f740a8285f015071301990d82b48",
+  "releases/zone-1.0.0.json": "da73d5e9157d38784d3d9a3b38db832252e03421e68595cf7125c4bd34312538",
+  "releases/zone-2.0.0.json": "a79e6744bc2beb2080605e3b3129cecb84b3592a157074caab5c47dfb7cb8613"
+}

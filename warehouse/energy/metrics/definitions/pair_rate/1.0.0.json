@@ -1,0 +1,20 @@
+{
+  "metric_id": "energy.pair_rate",
+  "version": "1.0.0",
+  "name": "时段配对率",
+  "kind": "复合",
+  "unit": "比例",
+  "data_type": "DECIMAL(30,6)",
+  "aggregation": "ratio",
+  "formula": "有效配对时段数 / 用电时段数",
+  "sources": [],
+  "nodes": [
+    "10_zone_dashboard"
+  ],
+  "dependencies": [
+    "energy.paired_slot_cnt@1.0.0",
+    "energy.slot_cnt@1.0.0"
+  ],
+  "quality": "分母为零返回 NULL，否则按组件重算并四舍五入至六位",
+  "multiplier": 1
+}

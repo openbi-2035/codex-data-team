@@ -1,0 +1,22 @@
+{
+  "metric_id": "energy.event_cnt",
+  "version": "1.0.0",
+  "name": "有效用电事件数",
+  "kind": "原子",
+  "unit": "次",
+  "data_type": "BIGINT",
+  "aggregation": "sum",
+  "formula": "网关内按事件取最高版本，保留 U 后计数",
+  "sources": [
+    "dwd_energy_meter_event_di.gateway_id",
+    "dwd_energy_meter_event_di.event_id",
+    "dws_energy_device_efficiency_1d.event_cnt"
+  ],
+  "nodes": [
+    "04_event",
+    "06_energy_slot",
+    "08_efficiency"
+  ],
+  "dependencies": [],
+  "quality": "非空且非负"
+}

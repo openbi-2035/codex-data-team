@@ -39,6 +39,7 @@ codex-data-team/
 │   └── energy/                   设备能耗模型、字典与交付报告
 │       └── maxcompute/           SQL 与 DataWorks 调度配置
 ├── tests/energy/                 V3 离线 SQL 验证
+├── tools/metrics/                指标登记、版本校验与依赖分析
 ├── tools/energy/                 DataWorks FlowSpec 模板生成
 └── tools/codex-team/             配置校验、任务索引与集成测试
 ```
@@ -66,7 +67,7 @@ ODS 保存来源记录和接入边界。DWD 按业务过程记录事实，DIM �
 | [总体架构](docs/architecture/README.md) | 分层职责、数据流、资产复用、设计验收 |
 | [数据契约模板](docs/architecture/contract.md) | 资产归属、字段映射、关联基数、更新规则与版本兼容 |
 | [业务域与数据建模](docs/modeling/README.md) | 过程与维度总线矩阵、四类事实模型、历史维度与多对多关系 |
-| [指标体系](docs/metrics/README.md) | 原子指标、派生指标、复合指标、可加性与边界样例 |
+| [指标体系](docs/metrics/README.md) | 原子、派生与复合指标、可加性及[多版本管理](docs/metrics/versioning.md) |
 | [数据集成](docs/integration/README.md) | 快照与增量衔接、变更顺序、删除传播和对账 |
 | [数据治理](docs/governance/README.md) | 字段血缘、质量检查、访问控制、生命周期与接口迁移 |
 | [调度与恢复](docs/operations/README.md) | 就绪条件、幂等重放、迟到修正、恢复点与恢复时限 |

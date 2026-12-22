@@ -1,0 +1,80 @@
+tools/metrics/registry.py
+指标版本 15，服务清单 3，消费绑定 3
+tests/energy/metrics/verify_metrics.py
+test_baseline (__main__.Catalog.test_baseline) ... ok
+test_cycle_missing_field (__main__.Catalog.test_cycle_missing_field) ... ok
+test_dependency (__main__.Catalog.test_dependency) ... ok
+test_frozen (__main__.Catalog.test_frozen) ... ok
+test_inventory (__main__.Catalog.test_inventory) ... ok
+test_service (__main__.Catalog.test_service) ... ok
+test_switch_rollback (__main__.Catalog.test_switch_rollback) ... ok
+test_table_conflict (__main__.Catalog.test_table_conflict) ... ok
+test_boundaries (__main__.Services.test_boundaries) ... ok
+test_broken_rows (__main__.Services.test_broken_rows) ... ok
+test_replay (__main__.Services.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.756s
+
+OK
+tests/energy/verify.py
+test_balance_failure (__main__.Energy.test_balance_failure) ... ok
+test_invalid_inputs (__main__.Energy.test_invalid_inputs) ... ok
+test_missing_batch (__main__.Energy.test_missing_batch) ... ok
+test_rebuild (__main__.Energy.test_rebuild) ... ok
+test_revision_and_isolation (__main__.Energy.test_revision_and_isolation) ... ok
+test_two_events_one_slot (__main__.Energy.test_two_events_one_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.088s
+
+OK
+tests/energy/verify_schedule.py
+test_all_deleted (__main__.Scheduling.test_all_deleted) ... ok
+test_config (__main__.Scheduling.test_config) ... ok
+test_daily_and_backfill (__main__.Scheduling.test_daily_and_backfill) ... ok
+test_guard_and_restart (__main__.Scheduling.test_guard_and_restart) ... ok
+test_history_change (__main__.Scheduling.test_history_change) ... ok
+test_incomplete_baseline (__main__.Scheduling.test_incomplete_baseline) ... ok
+test_manifest_and_dqc (__main__.Scheduling.test_manifest_and_dqc) ... ok
+test_missing_tombstone (__main__.Scheduling.test_missing_tombstone) ... ok
+test_no_changes (__main__.Scheduling.test_no_changes) ... ok
+test_runtime_change (__main__.Scheduling.test_runtime_change) ... ok
+test_unchanged_and_corrupt_baseline (__main__.Scheduling.test_unchanged_and_corrupt_baseline) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.543s
+
+OK
+tools/codex-team/validate_task.py
+example-layout completed 案例目录与项目入口已分离 新增案例时更新案例目录
+meter-energy-e2e completed 本地独立验收通过 口径或实现变化后复验
+meter-energy-v2 completed 离线独立验收通过 变更契约或实现后复验
+meter-energy-v3 completed V3.0 建模与 V3.1 离线验收完成 后续按授权开展调度集成和云端 DEV 验证
+meter-energy-v32 completed V3.2 调度集成离线验收通过 V3.3 按授权核实 DEV 绑定及实际工作流行为
+meter-energy-v4 completed 指标资产及双版本离线验收通过 实际环境接入时验证双版本计算与消费切换
+warehouse-agent-rules completed 规则验收完成 角色变更时重跑配置校验
+warehouse-architecture-v1 completed 文档独立复核与离线回归通过 设计或入口变更后复验相关范围
+warehouse-records-v1 completed 本地自检完成 按新任务独立登记
+已校验状态文件 9
+tools/codex-team/validate_agents.py
+{
+  "static": {
+    "analyst": "read-only",
+    "architect": "read-only",
+    "engineer": "workspace-write",
+    "quality": "read-only",
+    "operations": "read-only"
+  }
+}
+tools/codex-team/test_integration.py
+test_cross_domain (__main__.WarehouseTests.test_cross_domain) ... ok
+test_index (__main__.WarehouseTests.test_index) ... ok
+test_record_isolation (__main__.WarehouseTests.test_record_isolation) ... ok
+test_resume (__main__.WarehouseTests.test_resume) ... ok
+test_sql_replay_and_metrics (__main__.WarehouseTests.test_sql_replay_and_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.164s
+
+OK

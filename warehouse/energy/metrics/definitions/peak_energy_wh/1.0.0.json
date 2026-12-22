@@ -1,0 +1,27 @@
+{
+  "metric_id": "energy.peak_energy_wh",
+  "version": "1.0.0",
+  "name": "峰段用电量",
+  "kind": "派生",
+  "unit": "Wh",
+  "data_type": "BIGINT",
+  "aggregation": "sum",
+  "formula": "按北京时间对峰段内时段电量求和",
+  "sources": [
+    "dwd_energy_meter_event_di.peak_energy_wh",
+    "dws_energy_device_efficiency_1d.peak_energy_wh"
+  ],
+  "nodes": [
+    "04_event",
+    "06_energy_slot",
+    "08_efficiency"
+  ],
+  "dependencies": [
+    "energy.energy_wh@1.0.0"
+  ],
+  "quality": "非空且非负",
+  "window": [
+    17,
+    20
+  ]
+}

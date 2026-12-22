@@ -1,0 +1,21 @@
+{
+  "metric_id": "energy.slot_cnt",
+  "version": "1.0.0",
+  "name": "用电时段数",
+  "kind": "原子",
+  "unit": "个",
+  "data_type": "BIGINT",
+  "aggregation": "sum",
+  "formula": "每个资产与刻钟计一次，含零电量",
+  "sources": [
+    "dws_energy_device_efficiency_1d.asset_id",
+    "dws_energy_device_efficiency_1d.slot_utc"
+  ],
+  "nodes": [
+    "04_event",
+    "06_energy_slot",
+    "08_efficiency"
+  ],
+  "dependencies": [],
+  "quality": "非空且非负"
+}

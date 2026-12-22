@@ -1,0 +1,46 @@
+{
+  "domain": "energy",
+  "business_owner": "设施运营负责人",
+  "technical_owner": "能耗数仓开发负责人",
+  "timezone": "Asia/Shanghai",
+  "grain": [
+    "asset_id",
+    "slot_utc"
+  ],
+  "scope": "有效用电设备时段，按事件时刻归属区域，排除仅有运行记录的时段",
+  "partition": "pt",
+  "dimension_sources": [
+    "dim_device_zone_his.zone_code",
+    "dws_energy_device_efficiency_1d.biz_day",
+    "dws_energy_device_efficiency_1d.asset_id"
+  ],
+  "services": {
+    "zone": {
+      "keys": [
+        "biz_day",
+        "zone_code"
+      ],
+      "levels": [
+        "日区域",
+        "日全区",
+        "全期全区"
+      ],
+      "nodes": [
+        "09_zone",
+        "10_zone_dashboard"
+      ]
+    },
+    "device": {
+      "keys": [
+        "biz_day",
+        "asset_id"
+      ],
+      "levels": [
+        "日设备"
+      ],
+      "nodes": [
+        "11_device_dashboard"
+      ]
+    }
+  }
+}

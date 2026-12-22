@@ -1,0 +1,14 @@
+{
+  "经营区域日报": {
+    "service": "zone",
+    "release": "zone-1.0.0"
+  },
+  "运营峰段试算": {
+    "service": "zone",
+    "release": "zone-2.0.0"
+  },
+  "设备日报": {
+    "service": "device",
+    "release": "device-1.0.0"
+  }
+}

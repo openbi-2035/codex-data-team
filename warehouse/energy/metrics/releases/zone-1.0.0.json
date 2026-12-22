@@ -1,0 +1,21 @@
+{
+  "release_id": "zone-1.0.0",
+  "service": "zone",
+  "status": "OFFLINE",
+  "table": "ads_energy_zone_dashboard_1d",
+  "metrics": {
+    "energy.event_cnt": "1.0.0",
+    "energy.device_cnt": "1.0.0",
+    "energy.energy_wh": "1.0.0",
+    "energy.peak_energy_wh": "1.0.0",
+    "energy.peak_share": "1.0.0",
+    "energy.slot_cnt": "1.0.0",
+    "energy.paired_slot_cnt": "1.0.0",
+    "energy.missing_slot_cnt": "1.0.0",
+    "energy.zero_slot_cnt": "1.0.0",
+    "energy.matched_energy_wh": "1.0.0",
+    "energy.run_seconds": "1.0.0",
+    "energy.wh_per_hour": "1.0.0",
+    "energy.pair_rate": "1.0.0"
+  }
+}

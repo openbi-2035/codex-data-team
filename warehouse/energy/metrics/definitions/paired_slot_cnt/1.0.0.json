@@ -1,0 +1,23 @@
+{
+  "metric_id": "energy.paired_slot_cnt",
+  "version": "1.0.0",
+  "name": "有效配对时段数",
+  "kind": "派生",
+  "unit": "个",
+  "data_type": "BIGINT",
+  "aggregation": "sum",
+  "formula": "有用电记录且运行秒数大于零的设备时段数",
+  "sources": [
+    "dwd_device_runtime_segment_di.run_seconds",
+    "dws_energy_device_efficiency_1d.is_paired"
+  ],
+  "nodes": [
+    "05_runtime",
+    "07_runtime_slot",
+    "08_efficiency"
+  ],
+  "dependencies": [
+    "energy.slot_cnt@1.0.0"
+  ],
+  "quality": "非空且非负"
+}

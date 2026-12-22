@@ -1,0 +1,21 @@
+{
+  "metric_id": "energy.energy_wh",
+  "version": "1.0.0",
+  "name": "用电量",
+  "kind": "原子",
+  "unit": "Wh",
+  "data_type": "BIGINT",
+  "aggregation": "sum",
+  "formula": "有效事件的电量之和",
+  "sources": [
+    "dwd_energy_meter_event_di.energy_wh",
+    "dws_energy_device_efficiency_1d.energy_wh"
+  ],
+  "nodes": [
+    "04_event",
+    "06_energy_slot",
+    "08_efficiency"
+  ],
+  "dependencies": [],
+  "quality": "非空且非负"
+}

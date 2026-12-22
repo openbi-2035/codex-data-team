@@ -1,0 +1,33 @@
+{
+  "task_id": "meter-energy-v4",
+  "business_domain": "设备能耗",
+  "complexity": "L3",
+  "status": "completed",
+  "current_stage": "指标资产及双版本离线验收通过",
+  "contract_version": 5,
+  "artifact_version": "energy-v4.1",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {
+    "engineer": {
+      "status": "completed",
+      "output": "roles/engineer.md"
+    },
+    "quality": {
+      "status": "completed",
+      "depends_on": [
+        "engineer"
+      ],
+      "output": "roles/quality.md"
+    }
+  },
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "未执行",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "实际环境接入时验证双版本计算与消费切换",
+  "reviewed_version": "energy-v4.1"
+}

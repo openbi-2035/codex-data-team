@@ -1,0 +1,12 @@
+{
+  "metrics": [
+    "energy.peak_energy_wh@2.0.0",
+    "energy.peak_share@2.0.0"
+  ],
+  "releases": [
+    "zone-2.0.0"
+  ],
+  "consumers": [
+    "运营峰段试算"
+  ]
+}

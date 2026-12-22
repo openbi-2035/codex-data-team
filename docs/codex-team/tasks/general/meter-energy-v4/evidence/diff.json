@@ -1,0 +1,10 @@
+{
+  "energy.peak_energy_wh": [
+    "1.0.0",
+    "2.0.0"
+  ],
+  "energy.peak_share": [
+    "1.0.0",
+    "2.0.0"
+  ]
+}

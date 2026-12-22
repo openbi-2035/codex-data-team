@@ -40,6 +40,14 @@
     "blockers": []
   },
   {
+    "task_id": "meter-energy-v4",
+    "entry": "general/meter-energy-v4/task.md",
+    "status": "completed",
+    "stage": "指标资产及双版本离线验收通过",
+    "next_action": "实际环境接入时验证双版本计算与消费切换",
+    "blockers": []
+  },
+  {
     "task_id": "warehouse-agent-rules",
     "entry": "general/warehouse-agent-rules/task.md",
     "status": "completed",

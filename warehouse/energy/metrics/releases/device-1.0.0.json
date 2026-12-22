@@ -1,0 +1,14 @@
+{
+  "release_id": "device-1.0.0",
+  "service": "device",
+  "status": "OFFLINE",
+  "table": "ads_energy_device_dashboard_1d",
+  "metrics": {
+    "energy.energy_wh": "1.0.0",
+    "energy.slot_cnt": "1.0.0",
+    "energy.paired_slot_cnt": "1.0.0",
+    "energy.matched_energy_wh": "1.0.0",
+    "energy.run_seconds": "1.0.0",
+    "energy.wh_per_hour": "1.0.0"
+  }
+}
