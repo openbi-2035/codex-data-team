@@ -8,4 +8,4 @@
 
 总控于 15:13 明确契约并分派 SQL，15:16 收到 [engineer 自检](roles/engineer.md)，15:17 完成首次整合后分派 quality。15:18 首验发现 V41-Q01，同表异口径清单未拒绝，退回总控修复。15:19 增加物理表与清单组合校验和冲突用例，提交独立复验。
 
-15:19 quality [复验](roles/quality.md)关闭 V41-Q01。总控维护 [十章交付报告](../../../../../warehouse/energy/v4.0-v4.1-metric-management.md)、[指标工程](../../../../../warehouse/energy/metrics/README.md)、[工具](../../../../../tools/metrics/registry.py)、[集成验证](../../../../../tests/energy/metrics/verify_metrics.py)和[验收记录](acceptance.md)。新 SQL 接在原 READY 之后，消费确认需单独检查新版对账。后续实际发布须明确目标环境与权限。
+15:19 quality [复验](roles/quality.md)关闭 V41-Q01。总控维护 [十章交付报告](../../../../../warehouse/energy/reports/v4.0-v4.1-metric-management.md)、[指标工程](../../../../../warehouse/energy/metrics/README.md)、[工具](../../../../../tools/metrics/registry.py)、[集成验证](../../../../../tests/energy/metrics/verify_metrics.py)和[验收记录](acceptance.md)。新 SQL 接在原 READY 之后，消费确认需单独检查新版对账。后续实际发布须明确目标环境与权限。

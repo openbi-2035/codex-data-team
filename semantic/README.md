@@ -1,6 +1,6 @@
 # 设备能耗语义层 V5.0–V5.2
 
-[整体建设方案](../docs/semantic/overall-design.md) · [完整交付与独立验收](../warehouse/energy/v5.0-v5.2-delivery-and-acceptance.md) · [通用设计](../docs/semantic/README.md) · [能耗工程](../warehouse/energy/README.md) · [V4 指标](../warehouse/energy/metrics/README.md) · [独立验收](../docs/codex-team/tasks/general/meter-energy-v5/acceptance.md)
+[整体建设方案](../docs/semantic/overall-design.md) · [完整交付与独立验收](../warehouse/energy/reports/v5.0-v5.2-delivery-and-acceptance.md) · [通用设计](../docs/semantic/README.md) · [能耗工程](../warehouse/energy/README.md) · [V4 指标](../warehouse/energy/metrics/README.md) · [独立验收](../docs/codex-team/tasks/general/meter-energy-v5/acceptance.md)
 
 从仓库根目录运行。Python 3.11+，依赖见 [requirements.txt](requirements.txt)。查询在内存中使用 V2 合成数据重建两期 V3.2 快照及 V4.1 新版日报，不需要云端账号。
 

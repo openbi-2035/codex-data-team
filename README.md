@@ -1,112 +1,82 @@
-# codex-data-team · 通用数仓架构与智能体协作
+# codex-data-team · 从零搭建通用数仓与智能体协作团队
 
-本项目为数仓设计、开发、验收和运维人员提供通用建模规范、数据契约模板和 Codex 协作流程。接入新业务域时，先明确消费者需要的结果和每行数据的含义，再确定维度、指标、更新方式与验收条件。
+从一张需要交付的报表开始，先约定每行数据的含义和验收样例，再设计事实与维度、开发加工任务、发布指标，最后让智能体按已确认的口径查询。这个仓库提供可复用的设计模板、五个 Codex 专业角色，以及一套能在本地运行的完整数仓案例。
 
-[数仓架构](docs/architecture/README.md) · [数据契约模板](docs/architecture/contract.md) · [语义层设计](docs/semantic/README.md) · [团队协作](docs/codex-team/README.md) · [任务索引](docs/codex-team/tasks/README.md)
+**[从零搭建指南](docs/README.md)** · [数仓架构](docs/architecture/README.md) · [智能体协作](docs/codex-team/README.md) · [语义层](docs/semantic/README.md) · [运行案例](warehouse/energy/README.md)
 
-## 项目目标
+## 选择起点
 
-通用架构与协作流程独立于具体业务域。业务模型、平台实现和复现步骤统一从[案例目录](warehouse/README.md)进入。
+| 我想做什么 | 从哪里开始 | 完成后得到什么 |
+| --- | --- | --- |
+| 第一次接触数仓 | [跟着一张日报完成设计](docs/README.md) | 一份有样例、有预期值的数据契约 |
+| 给团队配置 Codex | [角色与调度](docs/codex-team/README.md) | 可以分工、交接、复验的任务流程 |
+| 运行现成工程 | [设备能耗案例](warehouse/energy/README.md) | 从合成输入到报表、重跑和版本对账 |
+| 让智能体按统一口径取数 | [语义查询快速开始](semantic/README.md) | 带口径版本、SQL、来源和结果的查询计划 |
 
-## 工程校验
+## 先在本地跑通一条数据链路
 
-在仓库根目录使用 Python 3.11 或更高版本运行。下列团队工具使用 Python 标准库。[语义层运行和验算](semantic/README.md) 另需安装其依赖。
+需要 Git 和 Python 3.11 或更高版本。已在仓库根目录时，从第三行开始。以下测试只用标准库与 SQLite，数据来自仓库内的合成样例。
 
 ```sh
+git clone https://github.com/openbi-2035/codex-data-team.git
+cd codex-data-team
+python3 -B tests/energy/verify.py
 python3 -B tools/codex-team/validate_agents.py
-python3 -B tools/codex-team/validate_task.py
-python3 -B tools/codex-team/build_task_index.py --check
-python3 -B tools/codex-team/test_integration.py
 ```
 
-## 项目结构
+第一条 Python 命令装载数据、执行适配后的建表和加工 SQL、比较报表与基线。预期看到 `Ran 6 tests` 和 `OK`。第二条列出五个角色及文件访问模式，供核对本地配置。接着可以[执行第一条业务查询](semantic/README.md)或[新建自己的任务](docs/README.md#first-task)。
 
-```text
-codex-data-team/
-├── README.md                     项目介绍与运行入口
-├── AGENTS.md                     项目规则
-├── .codex/                       角色配置与并发设置
-├── docs/
-│   ├── architecture/             总体架构与数据契约模板
-│   ├── modeling/                 业务域与数据建模
-│   ├── metrics/                  指标体系
-│   ├── integration/              数据集成与对账
-│   ├── governance/               数据治理与服务变更
-│   ├── operations/               调度、重放与恢复
-│   ├── platforms/                物理设计与平台适配
-│   └── codex-team/               协作流程、任务记录与验收证据
-├── semantic/                     语义资产、查询编译与验算
-├── tests/semantic/               语义集成与原始输入复算
-├── warehouse/                    案例目录、日达标率契约与建模边界样例
-│   └── energy/                   设备能耗模型、字典与交付报告
-│       └── maxcompute/           SQL 与 DataWorks 调度配置
-├── tests/energy/                 V3 离线 SQL 验证
-├── tools/metrics/                指标登记、版本校验与依赖分析
-├── tools/energy/                 DataWorks FlowSpec 模板生成
-└── tools/codex-team/             配置校验、任务索引与集成测试
-```
-
-## 通用数仓架构
+## 数仓如何从需求走到交付
 
 ```mermaid
 flowchart LR
-    S[业务系统、文件、消息或接口] --> I[全量、增量或变更数据捕获]
-    I --> O[ODS 贴源层]
-    O --> D[DIM 一致性维度层]
-    O --> F[DWD 明细层]
+    S[业务系统或文件] --> O[ODS 来源记录]
+    O --> D[DIM 一致性维度]
+    O --> F[DWD 业务事实]
     D --> F
-    F --> W[DWS 公共汇总层]
-    D --> W
-    W --> A[ADS 应用层]
-    D --> A
-    A --> C[报表、数据服务与业务应用]
+    F --> W[DWS 公共度量]
+    W --> A[ADS 消费接口]
+    W --> Q[语义层]
+    A --> Q
+    A --> B[报表与应用]
+    Q --> C[受控查询]
 ```
 
-ODS 保存来源记录和接入边界。DWD 按业务过程记录事实，DIM 提供统一标识与历史归属。DWS 保留可复用的度量和计算组件，ADS 按消费粒度输出结果。各层可映射到已有表、视图或服务，是否物化取决于复用需求、刷新时效与重算成本。
+ODS 保留输入和批次，DIM 记录实体与历史归属，DWD 固定业务事件粒度，DWS 保留可复用的计算组件，ADS 面向消费者交付。语义层按版本和查询粒度选择已有结果或重新聚合。新项目可根据数据量和复用需求选择表、视图或服务。
 
-| 设计文档 | 主要内容 |
-| --- | --- |
-| [总体架构](docs/architecture/README.md) | 分层职责、数据流、资产复用、设计验收 |
-| [数据契约模板](docs/architecture/contract.md) | 资产归属、字段映射、关联基数、更新规则与版本兼容 |
-| [业务域与数据建模](docs/modeling/README.md) | 过程与维度总线矩阵、四类事实模型、历史维度与多对多关系 |
-| [指标体系](docs/metrics/README.md) | 原子、派生与复合指标、可加性及[多版本管理](docs/metrics/versioning.md) |
-| [数据集成](docs/integration/README.md) | 快照与增量衔接、变更顺序、删除传播和对账 |
-| [数据治理](docs/governance/README.md) | 字段血缘、质量检查、访问控制、生命周期与接口迁移 |
-| [调度与恢复](docs/operations/README.md) | 就绪条件、幂等重放、迟到修正、恢复点与恢复时限 |
-| [平台适配](docs/platforms/README.md) | 分区、索引、数据分布、流式计算、性能与成本比较 |
-
-## 架构设计与团队协作
-
-架构文档按专题维护通用设计方法。业务域负责人随资产维护正式契约，记录具体字段、口径、环境和服务要求。协作文档维护分工和流程，任务记录引用实际交付路径与版本。
-
-| 专业角色 | 主要职责 | 交付内容 |
+| 步骤 | 先回答的问题 | 交付与检查 |
 | --- | --- | --- |
-| analyst | 业务与指标分析 | 统计口径、指标定义、边界样例 |
-| architect | 数仓架构设计 | 资产复用决策、模型设计、字段级契约 |
-| engineer | 数据开发 | SQL、ETL、运行参数和自检结果 |
-| quality | 独立验收 | 被验版本、差异、缺陷与复验结论 |
-| operations | 数据运维 | 环境依赖、运行条件、恢复与发布准备 |
+| 1. 明确需求 | 谁用、何时用、一行代表什么 | [任务卡](docs/codex-team/task-template.md)记录消费者、范围、环境和授权 |
+| 2. 约定口径 | 什么算一次，如何去重、跨期和分组 | [数据契约](docs/architecture/contract.md)写明字段、单位、边界及预期值 |
+| 3. 设计模型 | 哪些事实能合并，历史属性按何时匹配 | [维度总线矩阵](docs/architecture/modeling.md)标明键、粒度和基数 |
+| 4. 接入与加工 | 首批全量怎样切到增量，撤销如何传播 | [集成与对账](docs/architecture/integration.md)验证重放和迟到更正 |
+| 5. 发布指标 | 哪些度量可相加，旧报表如何兼容 | [指标版本](docs/architecture/metric-versioning.md)和[语义模型](docs/semantic/README.md)固定依赖 |
+| 6. 验收与恢复 | 谁独立复算，异常时如何回退 | [治理](docs/architecture/governance.md)和[恢复](docs/architecture/operations.md)记录差异、可见范围及恢复点 |
 
-总控按[协作与验收方案](docs/codex-team/agent-improvement-plan.md)拆分任务、协调依赖并整合交付。当前配置允许最多两名专业角色同时运行，专业角色不继续委派。
+## 智能体如何协作
 
-## 使用模板开展新任务
+总控维护任务卡、版本和文件分工。**analyst** 给出指标及手算预期，**architect** 确认模型和字段，**engineer** 按契约开发并自检，**quality** 从原始输入独立复算，**operations** 核对依赖、发布和恢复条件。当前[角色配置](.codex/config.toml)允许最多两名专业角色并行，按任务选择参与者。
 
-1. 在项目根目录中使用 Codex，先查看[公共规则](AGENTS.md)、[角色注册](.codex/config.toml)和[团队文档](docs/codex-team/README.md)。分析、架构、验收和运维角色只读，开发角色可写工作区。
-2. 在 `docs/codex-team/tasks/general/` 下新建独立任务目录，将[任务卡](docs/codex-team/task-template.md)复制为 `task.md`，填写本次数据来源、环境、授权和验收条件。
-3. 按[调度规则](docs/codex-team/dispatch-rules.md)选择角色。跨专业或多阶段任务按[状态结构](docs/codex-team/task-state.schema.json)维护 `state.json`，使用[交接模板](docs/codex-team/handoff-template.md)记录证据和版本，完成后归档 `acceptance.md`。
-4. 执行 `python3 -B tools/codex-team/build_task_index.py` 更新[通用任务索引](docs/codex-team/tasks/README.md)，再运行快速开始中的检查命令。
+在 Codex 中打开仓库，可以从下面这项离线练习开始。
 
-模板附带的角色报告和验收记录仅用于示范。新任务独立确定业务定义和权限。共享前请检查输入、日志与导出文件，移除凭证、个人信息、内部地址和未授权数据。
+```text
+请阅读 AGENTS.md 和 docs/README.md，使用仓库内的日达标率合成样例。
+请 analyst 复算事件更正前后的分组结果，architect 核对事实粒度和历史区间。
+总控汇总两份结论，列出如果只看总达标率会漏掉的错误和验收方法。
+本次只读，不修改文件，不连接外部平台。
+```
 
-## 版本与验收记录
+核对[样例答案](warehouse/inspection.md)时，注意总体达标率可以保持不变，分组归属却已经改变。实际研发按[调度规则](docs/codex-team/dispatch-rules.md)交接版本和证据，业务查询的访问权限独立配置。
 
-2026-12-21，`architecture-v1` 完成架构与协作文档拆分。以下结果对应当次交付。
+## 文件放在哪里
 
-| 验证范围 | 结果 |
+| 目录 | 维护内容 |
 | --- | --- |
-| 独立静态审查 | 文档职责、入口与日达标率样例复算通过 |
-| 配置与任务管理 | 五个专业角色配置、五项任务状态和索引检查通过 |
-| 离线回归 | 5 项集成测试全部通过，设备能耗 V1 验证和 V2 迁移程序正常退出 |
-| 性能与外部环境 | 当次未重跑百万级性能基准，实际数仓查询、开发环境运行和生产双跑不适用 |
+| [docs/](docs/README.md) | 从零搭建指南、数仓设计规范、智能体协作与语义层方案 |
+| [warehouse/](warehouse/README.md) | 按业务域组织的模型、指标注册表、物理 SQL、调度与交付报告 |
+| [semantic/](semantic/README.md) | 语义资产、版本锁、编译器、CLI 和验算基线 |
+| [tests/](tests/) · [tools/](tools/) | 离线测试、调度配置生成、指标和团队校验工具 |
+| [AGENTS.md](AGENTS.md) · [.codex/](.codex/) | 协作规则、权限边界和角色配置 |
+| [GitHub Actions](.github/workflows/semantic-ci.yml) · [任务索引](docs/codex-team/tasks/README.md) | 持续集成、版本交接与历次验收证据 |
 
-[任务卡](docs/codex-team/tasks/general/warehouse-architecture-v1/task.md) · [任务状态](docs/codex-team/tasks/general/warehouse-architecture-v1/state.json) · [验收记录](docs/codex-team/tasks/general/warehouse-architecture-v1/acceptance.md)
+**运行范围**　本地案例能生成 MaxCompute SQL、验证 DataWorks 调度模板并执行 SQLite 查询。接入实际工作空间、发布调度、补数或开通访问前，需另行确认项目、环境和授权。业务 Agent 的 MCP 网关与凭证隔离见[后续建设方案](docs/semantic/overall-design.md#chapter-11)。

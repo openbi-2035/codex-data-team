@@ -1,6 +1,6 @@
 # 设备能耗指标管理 V4.0 与 V4.1
 
-[能耗首页](../README.md) · [完整交付报告](../v4.0-v4.1-metric-management.md) · [生成字典](dictionary.md) · [机器可读目录](catalog.json) · [版本规范](../../../docs/metrics/versioning.md) · [团队审核](../../../docs/codex-team/metric-review.md) · [验收记录](../../../docs/codex-team/tasks/general/meter-energy-v4/acceptance.md)
+[能耗首页](../README.md) · [完整交付报告](../reports/v4.0-v4.1-metric-management.md) · [生成字典](dictionary.md) · [机器可读目录](catalog.json) · [版本规范](../../../docs/architecture/metric-versioning.md) · [团队审核](../../../docs/codex-team/metric-review.md) · [验收记录](../../../docs/codex-team/tasks/general/meter-energy-v4/acceptance.md)
 
 V4.0 登记 13 个指标，含 4 个原子、6 个派生和 3 个复合指标。V4.1 只为峰段用电量及峰段占比新增版本，共 15 份定义。两套窗口均对同一批历史样例生效，便于比较；未指定线上切换日期。全部清单标记 OFFLINE，责任人采用案例角色。
 

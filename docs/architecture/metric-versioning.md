@@ -1,6 +1,6 @@
 # 指标资产与多版本管理
 
-[指标体系](README.md) · [团队审核流程](../codex-team/metric-review.md) · [设备能耗实现](../../warehouse/energy/metrics/README.md)
+[指标体系](metrics.md) · [团队审核流程](../codex-team/metric-review.md) · [设备能耗实现](../../warehouse/energy/metrics/README.md)
 
 ## 标识和版本
 

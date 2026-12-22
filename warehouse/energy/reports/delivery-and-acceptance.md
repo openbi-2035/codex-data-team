@@ -1,6 +1,6 @@
 # 设备能耗数仓 V3.0 与 V3.1 交付成果、本地集成测试与独立验收
 
-[案例首页](README.md) · [十四章建模与开发方案](design-and-dataworks.md) · [任务卡](../../docs/codex-team/tasks/general/meter-energy-v3/task.md) · [状态文件](../../docs/codex-team/tasks/general/meter-energy-v3/state.json)
+[案例首页](../README.md) · [十四章建模与开发方案](design-and-dataworks.md) · [任务卡](../../../docs/codex-team/tasks/general/meter-energy-v3/task.md) · [状态文件](../../../docs/codex-team/tasks/general/meter-energy-v3/state.json)
 
 2026-12-22，契约 3，交付版本 `energy-v3.1`。V3.0 完成建模，V3.1 完成 MaxCompute SQL 工程和离线验收。以下数据来自 V2 合成输入及 SQLite 适配执行结果，云端验证范围见第九章。
 
@@ -21,12 +21,12 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [项目 README](../../README.md) | 项目介绍与运行入口 |
-| [设备能耗数仓 V3](README.md) | 业务需求、运行方式、预期结果 |
-| [V3.0 逻辑与物理模型](model.md) | 业务域、总线矩阵、模型粒度、关联关系 |
-| [字段血缘与指标字典](dictionary.md) | 来源字段、目标字段、转换逻辑、指标公式 |
-| [V3.1 DataWorks 与 MaxCompute 开发说明](maxcompute/README.md) | 节点开发、参数、执行顺序、质量检查 |
-| [验收报告](../../docs/codex-team/tasks/general/meter-energy-v3/acceptance.md) | 自检、独立验收与回归结果 |
+| [项目 README](../../../README.md) | 项目介绍与运行入口 |
+| [设备能耗数仓 V3](../README.md) | 业务需求、运行方式、预期结果 |
+| [V3.0 逻辑与物理模型](../model.md) | 业务域、总线矩阵、模型粒度、关联关系 |
+| [字段血缘与指标字典](../dictionary.md) | 来源字段、目标字段、转换逻辑、指标公式 |
+| [V3.1 DataWorks 与 MaxCompute 开发说明](../maxcompute/README.md) | 节点开发、参数、执行顺序、质量检查 |
+| [验收报告](../../../docs/codex-team/tasks/general/meter-energy-v3/acceptance.md) | 自检、独立验收与回归结果 |
 
 ## 二、当前项目目录结构
 
@@ -169,8 +169,8 @@ flowchart TB
 
 | 文件 | 建表范围 |
 | --- | --- |
-| [01_source.sql](maxcompute/ddl/01_source.sql) | ODS / DIM / DWD，共 9 张表 |
-| [02_serving.sql](maxcompute/ddl/02_serving.sql) | DWS / ADS，共 7 张表 |
+| [01_source.sql](../maxcompute/ddl/01_source.sql) | ODS / DIM / DWD，共 9 张表 |
+| [02_serving.sql](../maxcompute/ddl/02_serving.sql) | DWS / ADS，共 7 张表 |
 
 ### 4.2 ETL 加工节点
 
@@ -178,22 +178,22 @@ flowchart TB
 
 | SQL 文件 | 加工内容 |
 | --- | --- |
-| [01_asset.sql](maxcompute/etl/01_asset.sql) | 统一设备身份 |
-| [02_zone.sql](maxcompute/etl/02_zone.sql) | 设备历史区位 |
-| [03_versions.sql](maxcompute/etl/03_versions.sql) | 事件版本去重 |
-| [04_event.sql](maxcompute/etl/04_event.sql) | 最新事件与删除处理及历史关联和峰段计算 |
-| [05_runtime.sql](maxcompute/etl/05_runtime.sql) | 运行片段去重 |
-| [06_energy_slot.sql](maxcompute/etl/06_energy_slot.sql) | 设备时段电量汇总 |
-| [07_runtime_slot.sql](maxcompute/etl/07_runtime_slot.sql) | 设备时段运行汇总 |
-| [08_efficiency.sql](maxcompute/etl/08_efficiency.sql) | 电量与运行时长对齐 |
-| [09_zone.sql](maxcompute/etl/09_zone.sql) | 日区域与日全区及全期汇总 |
-| [10_zone_dashboard.sql](maxcompute/etl/10_zone_dashboard.sql) | 区域能耗日报 |
-| [11_device_dashboard.sql](maxcompute/etl/11_device_dashboard.sql) | 设备能效日报 |
-| [12_quality.sql](maxcompute/etl/12_quality.sql) | 运行数据异常明细 |
+| [01_asset.sql](../maxcompute/etl/01_asset.sql) | 统一设备身份 |
+| [02_zone.sql](../maxcompute/etl/02_zone.sql) | 设备历史区位 |
+| [03_versions.sql](../maxcompute/etl/03_versions.sql) | 事件版本去重 |
+| [04_event.sql](../maxcompute/etl/04_event.sql) | 最新事件与删除处理及历史关联和峰段计算 |
+| [05_runtime.sql](../maxcompute/etl/05_runtime.sql) | 运行片段去重 |
+| [06_energy_slot.sql](../maxcompute/etl/06_energy_slot.sql) | 设备时段电量汇总 |
+| [07_runtime_slot.sql](../maxcompute/etl/07_runtime_slot.sql) | 设备时段运行汇总 |
+| [08_efficiency.sql](../maxcompute/etl/08_efficiency.sql) | 电量与运行时长对齐 |
+| [09_zone.sql](../maxcompute/etl/09_zone.sql) | 日区域与日全区及全期汇总 |
+| [10_zone_dashboard.sql](../maxcompute/etl/10_zone_dashboard.sql) | 区域能耗日报 |
+| [11_device_dashboard.sql](../maxcompute/etl/11_device_dashboard.sql) | 设备能效日报 |
+| [12_quality.sql](../maxcompute/etl/12_quality.sql) | 运行数据异常明细 |
 
 ### 4.3 实际开发的 SQL 示例
 
-[08_efficiency.sql](maxcompute/etl/08_efficiency.sql) 先由两个上游节点将电量和时长分别汇总至设备时段，再按相同资产、时段和输入快照进行关联。
+[08_efficiency.sql](../maxcompute/etl/08_efficiency.sql) 先由两个上游节点将电量和时长分别汇总至设备时段，再按相同资产、时段和输入快照进行关联。
 
 ```sql
 INSERT OVERWRITE TABLE dws_energy_device_efficiency_1d PARTITION (pt='${bizdate}')
@@ -215,26 +215,26 @@ WHERE e.pt='${bizdate}';
 
 | SQL 文件 | 检查或输出内容 |
 | --- | --- |
-| [00_snapshot.sql](maxcompute/dqc/00_snapshot.sql) | 来源快照完整性 |
-| [01_source.sql](maxcompute/dqc/01_source.sql) | 时间格式与日期合法性及设备映射唯一性 |
-| [02_zone.sql](maxcompute/dqc/02_zone.sql) | 历史有效期及区间重叠 |
-| [03_versions.sql](maxcompute/dqc/03_versions.sql) | 事件版本与操作类型及同版冲突 |
-| [04_event.sql](maxcompute/dqc/04_event.sql) | 有效事件历史区位匹配 |
-| [05_runtime.sql](maxcompute/dqc/05_runtime.sql) | 片段冲突与运行时长越界 |
-| [08_slot.sql](maxcompute/dqc/08_slot.sql) | 设备时段粒度唯一性 |
-| [13_dashboard.sql](maxcompute/dqc/13_dashboard.sql) | 汇总指标及分类完整性与比率范围 |
-| [14_balance.sql](maxcompute/reconciliation/14_balance.sql) | DWD 与 ADS 逐日逐区对账 |
-| [15_v2_export.sql](maxcompute/reconciliation/15_v2_export.sql) | V2 消费接口兼容导出 |
+| [00_snapshot.sql](../maxcompute/dqc/00_snapshot.sql) | 来源快照完整性 |
+| [01_source.sql](../maxcompute/dqc/01_source.sql) | 时间格式与日期合法性及设备映射唯一性 |
+| [02_zone.sql](../maxcompute/dqc/02_zone.sql) | 历史有效期及区间重叠 |
+| [03_versions.sql](../maxcompute/dqc/03_versions.sql) | 事件版本与操作类型及同版冲突 |
+| [04_event.sql](../maxcompute/dqc/04_event.sql) | 有效事件历史区位匹配 |
+| [05_runtime.sql](../maxcompute/dqc/05_runtime.sql) | 片段冲突与运行时长越界 |
+| [08_slot.sql](../maxcompute/dqc/08_slot.sql) | 设备时段粒度唯一性 |
+| [13_dashboard.sql](../maxcompute/dqc/13_dashboard.sql) | 汇总指标及分类完整性与比率范围 |
+| [14_balance.sql](../maxcompute/reconciliation/14_balance.sql) | DWD 与 ADS 逐日逐区对账 |
+| [15_v2_export.sql](../maxcompute/reconciliation/15_v2_export.sql) | V2 消费接口兼容导出 |
 
 本地验证遇到异常行时停止后续加工。DataWorks 调度接入时须设置阻断条件，查询返回异常行也应停下游。15_v2_export 用于提取正常结果，按字段和值比较。
 
 ## 六、实际运行结果
 
-输入来自 [V2 四份合成数据](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/)。下列三张表摘自归档 CSV，空字段显示为 NULL。区域表将配对率同时展示为小数及百分比。
+输入来自 [V2 四份合成数据](../../../docs/codex-team/tasks/general/meter-energy-v2/inputs/)。下列三张表摘自归档 CSV，空字段显示为 NULL。区域表将配对率同时展示为小数及百分比。
 
 ### 6.1 区域能耗日报
 
-[实际输出 zone.csv](../../docs/codex-team/tasks/general/meter-energy-v3/evidence/zone.csv) · [V2 预期 expected.csv](../../docs/codex-team/tasks/general/meter-energy-v2/inputs/expected.csv)
+[实际输出 zone.csv](../../../docs/codex-team/tasks/general/meter-energy-v3/evidence/zone.csv) · [V2 预期 expected.csv](../../../docs/codex-team/tasks/general/meter-energy-v2/inputs/expected.csv)
 
 | 日期 | 区域 | 设备数 | 电量（Wh） | 峰段电量（Wh） | 配对率 | Wh/运行小时 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ WHERE e.pt='${bizdate}';
 
 ### 6.2 设备能效日报
 
-[实际输出 device.csv](../../docs/codex-team/tasks/general/meter-energy-v3/evidence/device.csv)
+[实际输出 device.csv](../../../docs/codex-team/tasks/general/meter-energy-v3/evidence/device.csv)
 
 | 日期 | 设备 | 电量（Wh） | 时段数 | 配对时段 | 配对电量（Wh） | 运行秒数 | Wh/运行小时 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -263,7 +263,7 @@ WHERE e.pt='${bizdate}';
 
 ### 6.3 数据异常明细
 
-[实际输出 quality.csv](../../docs/codex-team/tasks/general/meter-energy-v3/evidence/quality.csv)
+[实际输出 quality.csv](../../../docs/codex-team/tasks/general/meter-energy-v3/evidence/quality.csv)
 
 | 日期 | 设备 | 时段（UTC） | 异常类型 | 电量（Wh） | 运行秒数 |
 | --- | --- | --- | --- | --- | --- |
@@ -300,9 +300,9 @@ MISSING 表示运行数据缺失，ZERO 表示零运行时长，RUNTIME_ONLY 表
 
 开发工程师完成上游自检，总控整合下游和测试，独立验收工程师重新计算 V2 结果并复核 V3。
 
-- [开发工程师交接记录](../../docs/codex-team/tasks/general/meter-energy-v3/roles/engineer.md)
-- [独立验收记录](../../docs/codex-team/tasks/general/meter-energy-v3/roles/quality.md)
-- [完整验收报告](../../docs/codex-team/tasks/general/meter-energy-v3/acceptance.md)
+- [开发工程师交接记录](../../../docs/codex-team/tasks/general/meter-energy-v3/roles/engineer.md)
+- [独立验收记录](../../../docs/codex-team/tasks/general/meter-energy-v3/roles/quality.md)
+- [完整验收报告](../../../docs/codex-team/tasks/general/meter-energy-v3/acceptance.md)
 
 ### 7.2 本地复现命令
 
@@ -312,13 +312,13 @@ MISSING 表示运行数据缺失，ZERO 表示零运行时长，RUNTIME_ONLY 表
 python3 -B tests/energy/verify.py
 ```
 
-[验证程序](../../tests/energy/verify.py)读取原工程 SQL，适配分区覆盖、正则及日期函数，用 TEXT 和 REAL 分别承接 STRING 和 DECIMAL。用以下命令生成四张 ODS 表的样例装载 SQL。
+[验证程序](../../../tests/energy/verify.py)读取原工程 SQL，适配分区覆盖、正则及日期函数，用 TEXT 和 REAL 分别承接 STRING 和 DECIMAL。用以下命令生成四张 ODS 表的样例装载 SQL。
 
 ```sh
 python3 -B tests/energy/fixture.py
 ```
 
-[装载生成程序](../../tests/energy/fixture.py)将 SQL 输出到标准输出。可另行执行原有仓库回归。
+[装载生成程序](../../../tests/energy/fixture.py)将 SQL 输出到标准输出。可另行执行原有仓库回归。
 
 ```sh
 python3 -B tools/codex-team/test_integration.py
@@ -341,11 +341,11 @@ V2 输入缺少实际入库日期和连续位点。V3.1 以 pt 静态分区保�
 3. 按编号运行节点，同号 DQC 先于 ETL。06 和 07 完成后再运行 08。09 后加工 10，11 依赖 08，12 依赖 06、07、08。
 4. 运行 13、14 检查结果，再通过 15 导出进行逐字段核对。仅向消费者提供已验收的完整快照。避免并发覆盖同一分区，保留上一个可用快照以便恢复。
 
-详细步骤见 [DataWorks 开发说明](maxcompute/README.md)。平台语法参考阿里云官方的 [ODPS SQL 节点开发](https://help.aliyun.com/zh/dataworks/user-guide/create-an-odps-sql-node/)、[调度参数配置](https://help.aliyun.com/zh/dataworks/user-guide/example-for-configuring-scheduling-parameters-for-each-type-of-node)和 [MaxCompute 静态分区覆盖](https://help.aliyun.com/zh/maxcompute/insert-into-or-overwrite)。
+详细步骤见 [DataWorks 开发说明](../maxcompute/README.md)。平台语法参考阿里云官方的 [ODPS SQL 节点开发](https://help.aliyun.com/zh/dataworks/user-guide/create-an-odps-sql-node/)、[调度参数配置](https://help.aliyun.com/zh/dataworks/user-guide/example-for-configuring-scheduling-parameters-for-each-type-of-node)和 [MaxCompute 静态分区覆盖](https://help.aliyun.com/zh/maxcompute/insert-into-or-overwrite)。
 
 ## 九、当前版本状态
 
-下表保留 V3.1 交付时的状态，后续进度见 [V3.2 调度集成](maxcompute/scheduling/README.md)。
+下表保留 V3.1 交付时的状态，后续进度见 [V3.2 调度集成](../maxcompute/scheduling/README.md)。
 
 | 版本 | 建设内容 | 状态 |
 | --- | --- | --- |

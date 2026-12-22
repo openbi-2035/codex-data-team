@@ -1,6 +1,6 @@
 # 数仓语义层设计与变更规范
 
-[整体建设方案](overall-design.md) · [交付与独立验收](../../warehouse/energy/v5.0-v5.2-delivery-and-acceptance.md) · [项目入口](../../README.md) · [指标版本规范](../metrics/versioning.md) · [设备能耗实现](../../semantic/README.md)
+[整体建设方案](overall-design.md) · [交付与独立验收](../../warehouse/energy/reports/v5.0-v5.2-delivery-and-acceptance.md) · [从零搭建](../README.md) · [项目入口](../../README.md) · [指标版本规范](../architecture/metric-versioning.md) · [设备能耗实现](../../semantic/README.md)
 
 ## 数据生产与查询边界
 

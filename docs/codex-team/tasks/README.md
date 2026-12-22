@@ -15,6 +15,7 @@
 | [meter-energy-v32](general/meter-energy-v32/task.md) | completed | V3.2 调度集成离线验收通过 |  | V3.3 按授权核实 DEV 绑定及实际工作流行为 |
 | [meter-energy-v4](general/meter-energy-v4/task.md) | completed | 指标资产及双版本离线验收通过 |  | 实际环境接入时验证双版本计算与消费切换 |
 | [meter-energy-v5](general/meter-energy-v5/task.md) | completed | 语义资产、编译与离线验算通过 |  | 托管 CI 与目标环境验证按授权开展 |
+| [project-onboarding](general/project-onboarding/task.md) | completed | 首页、搭建指南、目录迁移与本地回归完成 |  | 按变更同步专题与案例入口 |
 | [warehouse-agent-rules](general/warehouse-agent-rules/task.md) | completed | 规则验收完成 |  | 角色变更时重跑配置校验 |
 | [warehouse-architecture-v1](general/warehouse-architecture-v1/task.md) | completed | 文档独立复核与离线回归通过 |  | 设计或入口变更后复验相关范围 |
 | [warehouse-records-v1](general/warehouse-records-v1/task.md) | completed | 本地自检完成 |  | 按新任务独立登记 |

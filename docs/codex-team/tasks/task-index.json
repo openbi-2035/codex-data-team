@@ -56,6 +56,14 @@
     "blockers": []
   },
   {
+    "task_id": "project-onboarding",
+    "entry": "general/project-onboarding/task.md",
+    "status": "completed",
+    "stage": "首页、搭建指南、目录迁移与本地回归完成",
+    "next_action": "按变更同步专题与案例入口",
+    "blockers": []
+  },
+  {
     "task_id": "warehouse-agent-rules",
     "entry": "general/warehouse-agent-rules/task.md",
     "status": "completed",

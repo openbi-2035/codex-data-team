@@ -4,6 +4,25 @@
 
 数仓设计见[架构入口](../architecture/README.md)。本目录维护协作流程、工具说明和历次任务证据。
 
+## 第一次协作
+
+先按[从零搭建指南](../README.md)完成一张任务卡。总控按依赖安排工作，最多两名专业角色同时参与。简单任务可由总控直接处理。
+
+```mermaid
+flowchart LR
+    T[总控登记任务] --> A[analyst 复算样例]
+    T --> B[architect 核对字段与粒度]
+    A --> C[总控确认契约]
+    B --> C
+    C --> D[engineer 开发和自检]
+    D --> Q[quality 独立复算]
+    Q -->|发现差异| C
+    Q -->|通过| O[operations 核对运行和恢复]
+    O --> H[总控归档验收证据]
+```
+
+需要查阅真实交接时，可从 [V5 任务卡](tasks/general/meter-energy-v5/task.md)依次进入[开发自检](tasks/general/meter-energy-v5/roles/engineer.md)、[独立复验](tasks/general/meter-energy-v5/roles/quality.md)和[最终验收](tasks/general/meter-energy-v5/acceptance.md)。
+
 ## 工作文档
 
 | 文档 | 用途 |

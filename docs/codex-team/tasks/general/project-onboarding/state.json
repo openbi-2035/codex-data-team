@@ -1,0 +1,20 @@
+{
+  "task_id": "project-onboarding",
+  "business_domain": "通用数仓文档",
+  "complexity": "L1",
+  "status": "completed",
+  "current_stage": "首页、搭建指南、目录迁移与本地回归完成",
+  "contract_version": 1,
+  "artifact_version": "project-onboarding-v1",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {},
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "按变更同步专题与案例入口"
+}

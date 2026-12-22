@@ -1,6 +1,6 @@
 # 调度、重放与恢复
 
-[架构入口](../architecture/README.md) · [接入边界](../integration/README.md)
+[架构入口](README.md) · [接入边界](integration.md)
 
 ## 批次依赖
 

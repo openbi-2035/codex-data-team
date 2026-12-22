@@ -1,6 +1,6 @@
 # 企业数仓语义层整体建设方案
 
-[设计与变更规范](README.md) · [设备能耗工程](../../semantic/README.md) · [V5.0–V5.2 交付与独立验收](../../warehouse/energy/v5.0-v5.2-delivery-and-acceptance.md)
+[设计与变更规范](README.md) · [设备能耗工程](../../semantic/README.md) · [V5.0–V5.2 交付与独立验收](../../warehouse/energy/reports/v5.0-v5.2-delivery-and-acceptance.md)
 
 本方案面向业务负责人、数仓研发、分析人员和 Agent 应用开发人员。以设备能耗 V3.2、V4.0、V4.1 为基础，按业务知识、语义建模、本体建模三层组织业务定义，底层补充物理元数据，上层提供编译、验算和受控访问。还款域用于说明目录的可扩展性，首个有可复算输入的实施域为 energy。
 
@@ -1167,6 +1167,6 @@ python -B -m semantic.cli query --domain energy --release 2.0.0 \
   --biz-day 2026-04-01 --pt 20260402 --engine sqlite
 ```
 
-业务日 2026-04-01 在第二期快照下应得到 North 300 Wh、South 750 Wh，两区新峰段占比均为 1。详细结果、复验和未执行项见[设备能耗交付与独立验收](../../warehouse/energy/v5.0-v5.2-delivery-and-acceptance.md)。
+业务日 2026-04-01 在第二期快照下应得到 North 300 Wh、South 750 Wh，两区新峰段占比均为 1。详细结果、复验和未执行项见[设备能耗交付与独立验收](../../warehouse/energy/reports/v5.0-v5.2-delivery-and-acceptance.md)。
 
 项目长期按四个部分独立维护。docs 管理通用规范，warehouse 生产物理资产，semantic 管理解释与受控查询，.codex 与 docs/codex-team 管理职责和证据。后续服务建设以这套可验算的查询入口为基础。

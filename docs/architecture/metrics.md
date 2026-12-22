@@ -1,8 +1,8 @@
 # 指标体系与汇总
 
-[架构入口](../architecture/README.md) · [参考案例](../../warehouse/README.md)
+[架构入口](README.md) · [参考案例](../../warehouse/README.md)
 
-[指标资产与多版本管理](versioning.md) · [变更审核](../codex-team/metric-review.md) · [能耗指标目录](../../warehouse/energy/metrics/dictionary.md)
+[指标资产与多版本管理](metric-versioning.md) · [变更审核](../codex-team/metric-review.md) · [能耗指标目录](../../warehouse/energy/metrics/dictionary.md)
 
 ## 指标字典
 

@@ -10,4 +10,4 @@
 
 ## 文档归档
 
-按用户后续要求，整理[完整建设方案](../../../../../docs/semantic/overall-design.md)与[交付及独立验收报告](../../../../../warehouse/energy/v5.0-v5.2-delivery-and-acceptance.md)。原角色报告、测试日志和数据证据保留原文，规划接口与本次验收范围分列。
+按用户后续要求，整理[完整建设方案](../../../../../docs/semantic/overall-design.md)与[交付及独立验收报告](../../../../../warehouse/energy/reports/v5.0-v5.2-delivery-and-acceptance.md)。原角色报告、测试日志和数据证据保留原文，规划接口与本次验收范围分列。

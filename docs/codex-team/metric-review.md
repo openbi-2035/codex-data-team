@@ -1,6 +1,6 @@
 # 指标变更审核与交接
 
-[协作入口](README.md) · [版本规范](../metrics/versioning.md) · [案例操作](../../warehouse/energy/metrics/README.md)
+[协作入口](README.md) · [版本规范](../architecture/metric-versioning.md) · [案例操作](../../warehouse/energy/metrics/README.md)
 
 | 阶段 | 责任人 | 交接条件 |
 | --- | --- | --- |
