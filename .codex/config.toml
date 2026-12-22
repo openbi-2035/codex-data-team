@@ -1,0 +1,24 @@
+[agents]
+enabled = true
+max_threads = 2
+max_depth = 1
+
+[agents.analyst]
+description = "业务与指标分析师。定义统计实体、维度归属、可加性、单位、空值、事件与同期群。跨域同名指标逐域核实，给出可复算的边界预期。"
+config_file = "agents/analyst.toml"
+
+[agents.architect]
+description = "数仓架构师。用业务过程与维度总线矩阵评估复用，明确事实类型、键空间、历史有效期、关联基数、字段映射、下游兼容性、契约版本与开发准入条件。"
+config_file = "agents/architect.toml"
+
+[agents.engineer]
+description = "数据开发工程师。明确全量与增量衔接、更新删除、幂等重放边界，交付契约及实现版本、修改文件、参数、依赖、自检与未验证项。"
+config_file = "agents/engineer.toml"
+
+[agents.quality]
+description = "独立验收工程师。核实粒度、可加性、历史关联与下游兼容性，记录被验版本、覆盖范围、预期、缺陷编号、影响、责任人和复验结论。"
+config_file = "agents/quality.toml"
+
+[agents.operations]
+description = "数据运维与发布工程师。分别核实配置、连接、授权、数据就绪、资源成本、时效、依赖和恢复条件，记录实际操作与待核实事项。"
+config_file = "agents/operations.toml"

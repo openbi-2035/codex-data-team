@@ -1,0 +1,181 @@
+{
+  "initial": [
+    [
+      "2026-04-01",
+      "North",
+      4,
+      2,
+      650,
+      350,
+      0.538462
+    ],
+    [
+      "2026-04-01",
+      "South",
+      2,
+      1,
+      900,
+      400,
+      0.444444
+    ],
+    [
+      "2026-04-02",
+      "North",
+      1,
+      1,
+      0,
+      0,
+      null
+    ]
+  ],
+  "corrected": [
+    [
+      "2026-04-01",
+      "North",
+      3,
+      2,
+      650,
+      350,
+      0.538462
+    ],
+    [
+      "2026-04-01",
+      "South",
+      1,
+      1,
+      400,
+      400,
+      1.0
+    ],
+    [
+      "2026-04-02",
+      "North",
+      1,
+      1,
+      0,
+      0,
+      null
+    ],
+    [
+      "2026-04-02",
+      "South",
+      2,
+      1,
+      800,
+      200,
+      0.25
+    ]
+  ],
+  "replayed": [
+    [
+      "2026-04-01",
+      "North",
+      3,
+      2,
+      650,
+      350,
+      0.538462
+    ],
+    [
+      "2026-04-01",
+      "South",
+      1,
+      1,
+      400,
+      400,
+      1.0
+    ],
+    [
+      "2026-04-02",
+      "North",
+      1,
+      1,
+      0,
+      0,
+      null
+    ],
+    [
+      "2026-04-02",
+      "South",
+      2,
+      1,
+      800,
+      200,
+      0.25
+    ]
+  ],
+  "conflict": "IntegrityError",
+  "missing": "ValueError",
+  "after_failure": "通过",
+  "same_batch_conflict": "IntegrityError",
+  "invalid_wh": "ValueError",
+  "invalid_rev": "ValueError",
+  "invalid_op": "ValueError",
+  "invalid_meter": "ValueError",
+  "invalid_ts_utc": "ValueError",
+  "numeric_revision": "通过",
+  "overlap": "ValueError",
+  "restored": [
+    [
+      "2026-04-01",
+      "North",
+      3,
+      2,
+      650,
+      350,
+      0.538462
+    ],
+    [
+      "2026-04-01",
+      "South",
+      1,
+      1,
+      400,
+      400,
+      1.0
+    ],
+    [
+      "2026-04-02",
+      "North",
+      1,
+      1,
+      0,
+      0,
+      null
+    ],
+    [
+      "2026-04-02",
+      "South",
+      2,
+      1,
+      800,
+      200,
+      0.25
+    ]
+  ],
+  "daily_cross_zone": [
+    [
+      "2026-04-01",
+      "All",
+      4,
+      2,
+      1050,
+      750,
+      0.714286
+    ],
+    [
+      "2026-04-02",
+      "All",
+      3,
+      2,
+      800,
+      200,
+      0.25
+    ]
+  ],
+  "sha256": {
+    "inputs/events.csv": "9e1e74bddc8d2f2333139cd44ab2a0c970405114e57757ca124e373dd02db77f",
+    "inputs/locations.csv": "8032aba40e184d13fa58d0b1c4af6718b483f4de0610c56be5b55e3034868ebf",
+    "src/pipeline.py": "1a1bd0e6a31b712b9df6a6e6b0b686b8af4695492065b254f795b2e2aa6e7b8f"
+  }
+}

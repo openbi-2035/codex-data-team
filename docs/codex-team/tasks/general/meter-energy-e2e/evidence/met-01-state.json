@@ -1,0 +1,59 @@
+{
+  "task_id": "meter-energy-e2e",
+  "business_domain": "设备能耗",
+  "complexity": "L3",
+  "status": "in_progress",
+  "current_stage": "指标差异复核",
+  "contract_version": 1,
+  "artifact_version": "energy-v1",
+  "owner": "总控",
+  "environment": "本地 SQLite",
+  "roles": {
+    "analyst": {
+      "status": "running"
+    },
+    "architect": {
+      "status": "completed",
+      "output": "roles/architect.md"
+    },
+    "engineer": {
+      "status": "blocked",
+      "depends_on": [
+        "analyst",
+        "architect"
+      ],
+      "blockers": [
+        "MET-01"
+      ]
+    },
+    "operations": {
+      "status": "pending",
+      "depends_on": [
+        "analyst",
+        "architect"
+      ]
+    },
+    "quality": {
+      "status": "pending",
+      "depends_on": [
+        "engineer",
+        "operations"
+      ]
+    }
+  },
+  "verification": {
+    "static_review": "未执行",
+    "actual_query": "未执行",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [
+    {
+      "id": "MET-01",
+      "owner": "analyst",
+      "description": "首批 Wh 差异",
+      "resolution": "逐键复算并统一预期"
+    }
+  ],
+  "next_action": "核实 MET-01"
+}

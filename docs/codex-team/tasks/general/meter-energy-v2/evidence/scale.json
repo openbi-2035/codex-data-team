@@ -1,0 +1,128 @@
+{
+  "sqlite": "3.53.2",
+  "base": 1105920,
+  "segments": 1408237,
+  "initial_rows": 812,
+  "power_deliveries": 517,
+  "duration_changes": 1,
+  "snapshot_events": 1105921,
+  "snapshot_segments": 1408237,
+  "history": 1106436,
+  "dirty": [
+    [
+      40,
+      0
+    ],
+    [
+      40,
+      1
+    ],
+    [
+      40,
+      2
+    ],
+    [
+      40,
+      3
+    ],
+    [
+      40,
+      4
+    ],
+    [
+      40,
+      5
+    ],
+    [
+      40,
+      6
+    ],
+    [
+      40,
+      7
+    ],
+    [
+      41,
+      1
+    ],
+    [
+      50,
+      7
+    ],
+    [
+      90,
+      0
+    ]
+  ],
+  "changed_groups": 13,
+  "setup_s": 3.449763859003724,
+  "initial_s": 4.277248985003098,
+  "apply_and_refresh_s": 0.37582841500261566,
+  "refresh_s": {
+    "local": [
+      0.352039,
+      0.365668,
+      0.341297
+    ],
+    "full": [
+      5.074028,
+      5.948628,
+      5.05951
+    ]
+  },
+  "median_s": {
+    "local": 0.352039,
+    "full": 5.074028
+  },
+  "local_zone_input": 15361,
+  "local_day_input": 36865,
+  "full_input": 1105921,
+  "rows": 810,
+  "columns": 15,
+  "bidirectional_diff": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "digest": "8d690254b8534597c6652f11d30686e6afc0dec56e6eb4338607fb6ad7322788",
+  "reverse_replay_dirty": 0,
+  "conflict_rollback": true,
+  "empty_day_removed": true,
+  "plans": {
+    "zone": [
+      "CO-ROUTINE energy",
+      "SCAN d",
+      "SEARCH p USING INDEX by_partition (day=? AND zone=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN e",
+      "CORRELATED SCALAR SUBQUERY 2",
+      "SEARCH r USING PRIMARY KEY (asset=? AND slot=?)"
+    ],
+    "day": [
+      "CO-ROUTINE energy",
+      "SCAN d",
+      "SEARCH p USING INDEX by_partition (day=?)",
+      "USE TEMP B-TREE FOR GROUP BY",
+      "SCAN e",
+      "CORRELATED SCALAR SUBQUERY 2",
+      "SEARCH r USING PRIMARY KEY (asset=? AND slot=?)"
+    ],
+    "full": [
+      "CO-ROUTINE energy",
+      "SCAN p USING INDEX by_partition",
+      "SCAN e",
+      "CORRELATED SCALAR SUBQUERY 2",
+      "SEARCH r USING PRIMARY KEY (asset=? AND slot=?)"
+    ]
+  },
+  "db_bytes": 84910080
+}

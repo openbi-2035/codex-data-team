@@ -1,0 +1,42 @@
+[
+  {
+    "task_id": "meter-energy-e2e",
+    "entry": "general/meter-energy-e2e/task.md",
+    "status": "completed",
+    "stage": "本地独立验收通过",
+    "next_action": "口径或实现变化后复验",
+    "blockers": []
+  },
+  {
+    "task_id": "meter-energy-v2",
+    "entry": "general/meter-energy-v2/task.md",
+    "status": "completed",
+    "stage": "离线独立验收通过",
+    "next_action": "变更契约或实现后复验",
+    "blockers": []
+  },
+  {
+    "task_id": "warehouse-agent-rules",
+    "entry": "general/warehouse-agent-rules/task.md",
+    "status": "completed",
+    "stage": "规则验收完成",
+    "next_action": "角色变更时重跑配置校验",
+    "blockers": []
+  },
+  {
+    "task_id": "warehouse-architecture-v1",
+    "entry": "general/warehouse-architecture-v1/task.md",
+    "status": "completed",
+    "stage": "文档独立复核与离线回归通过",
+    "next_action": "设计或入口变更后复验相关范围",
+    "blockers": []
+  },
+  {
+    "task_id": "warehouse-records-v1",
+    "entry": "general/warehouse-records-v1/task.md",
+    "status": "completed",
+    "stage": "本地自检完成",
+    "next_action": "按新任务独立登记",
+    "blockers": []
+  }
+]

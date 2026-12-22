@@ -1,0 +1,12 @@
+任务目录 1
+任务目录 1
+warehouse-records-v1 completed 本地自检完成 按新任务独立登记
+已校验状态文件 1
+test_record_isolation (__main__.WarehouseTests.test_record_isolation) ... ok
+test_index (__main__.WarehouseTests.test_index) ... ok
+test_resume (__main__.WarehouseTests.test_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.099s
+
+OK

@@ -1,0 +1,54 @@
+{
+  "task_id": "meter-energy-e2e",
+  "business_domain": "设备能耗",
+  "complexity": "L3",
+  "status": "completed",
+  "current_stage": "本地独立验收通过",
+  "contract_version": 1,
+  "artifact_version": "energy-v1",
+  "owner": "总控",
+  "environment": "本地 SQLite",
+  "roles": {
+    "analyst": {
+      "status": "completed",
+      "output": "roles/analyst.md"
+    },
+    "architect": {
+      "status": "completed",
+      "output": "roles/architect.md"
+    },
+    "engineer": {
+      "status": "completed",
+      "depends_on": [
+        "analyst",
+        "architect"
+      ],
+      "output": "roles/engineer.md"
+    },
+    "operations": {
+      "status": "completed",
+      "depends_on": [
+        "analyst",
+        "architect"
+      ],
+      "output": "roles/operations.md"
+    },
+    "quality": {
+      "status": "completed",
+      "depends_on": [
+        "engineer",
+        "operations"
+      ],
+      "output": "roles/quality.md"
+    }
+  },
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "通过",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "口径或实现变化后复验",
+  "reviewed_version": "energy-v1"
+}

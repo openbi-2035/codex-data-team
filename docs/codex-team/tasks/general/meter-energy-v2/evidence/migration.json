@@ -1,0 +1,420 @@
+{
+  "legacy": [
+    [
+      "2026-04-01",
+      "North",
+      3,
+      2,
+      650,
+      350,
+      0.538462
+    ],
+    [
+      "2026-04-01",
+      "South",
+      1,
+      1,
+      400,
+      400,
+      1.0
+    ],
+    [
+      "2026-04-02",
+      "North",
+      1,
+      1,
+      0,
+      0,
+      null
+    ],
+    [
+      "2026-04-02",
+      "South",
+      2,
+      1,
+      800,
+      200,
+      0.25
+    ]
+  ],
+  "keys": [
+    {
+      "day": "2026-04-01",
+      "zone": "North",
+      "events": 3,
+      "meters": 2,
+      "wh": 650,
+      "peak_wh": 350,
+      "peak_share": 0.538462,
+      "slots": 3,
+      "paired": 2,
+      "missing": 1,
+      "zero": 0,
+      "matched_wh": 450,
+      "run_seconds": 1500,
+      "wh_per_hour": 1080.0,
+      "pair_rate": 0.666667
+    },
+    {
+      "day": "2026-04-01",
+      "zone": "South",
+      "events": 1,
+      "meters": 1,
+      "wh": 400,
+      "peak_wh": 400,
+      "peak_share": 1.0,
+      "slots": 1,
+      "paired": 0,
+      "missing": 0,
+      "zero": 1,
+      "matched_wh": 0,
+      "run_seconds": 0,
+      "wh_per_hour": null,
+      "pair_rate": 0.0
+    },
+    {
+      "day": "2026-04-02",
+      "zone": "North",
+      "events": 1,
+      "meters": 1,
+      "wh": 0,
+      "peak_wh": 0,
+      "peak_share": null,
+      "slots": 1,
+      "paired": 0,
+      "missing": 0,
+      "zero": 1,
+      "matched_wh": 0,
+      "run_seconds": 0,
+      "wh_per_hour": null,
+      "pair_rate": 0.0
+    },
+    {
+      "day": "2026-04-02",
+      "zone": "South",
+      "events": 2,
+      "meters": 1,
+      "wh": 800,
+      "peak_wh": 200,
+      "peak_share": 0.25,
+      "slots": 2,
+      "paired": 2,
+      "missing": 0,
+      "zero": 0,
+      "matched_wh": 800,
+      "run_seconds": 1350,
+      "wh_per_hour": 2133.333333,
+      "pair_rate": 1.0
+    },
+    {
+      "day": "2026-04-01",
+      "zone": "ALL",
+      "events": 4,
+      "meters": 2,
+      "wh": 1050,
+      "peak_wh": 750,
+      "peak_share": 0.714286,
+      "slots": 4,
+      "paired": 2,
+      "missing": 1,
+      "zero": 1,
+      "matched_wh": 450,
+      "run_seconds": 1500,
+      "wh_per_hour": 1080.0,
+      "pair_rate": 0.5
+    },
+    {
+      "day": "2026-04-02",
+      "zone": "ALL",
+      "events": 3,
+      "meters": 2,
+      "wh": 800,
+      "peak_wh": 200,
+      "peak_share": 0.25,
+      "slots": 3,
+      "paired": 2,
+      "missing": 0,
+      "zero": 1,
+      "matched_wh": 800,
+      "run_seconds": 1350,
+      "wh_per_hour": 2133.333333,
+      "pair_rate": 0.666667
+    },
+    {
+      "day": "ALL",
+      "zone": "ALL",
+      "events": 7,
+      "meters": 2,
+      "wh": 1850,
+      "peak_wh": 950,
+      "peak_share": 0.513514,
+      "slots": 7,
+      "paired": 4,
+      "missing": 1,
+      "zero": 2,
+      "matched_wh": 1250,
+      "run_seconds": 2850,
+      "wh_per_hour": 1578.947368,
+      "pair_rate": 0.571429
+    }
+  ],
+  "v2": [
+    {
+      "day": "2026-04-01",
+      "zone": "North",
+      "events": 2,
+      "meters": 2,
+      "wh": 300,
+      "peak_wh": 0,
+      "peak_share": 0.0,
+      "slots": 2,
+      "paired": 1,
+      "missing": 1,
+      "zero": 0,
+      "matched_wh": 100,
+      "run_seconds": 600,
+      "wh_per_hour": 600.0,
+      "pair_rate": 0.5
+    },
+    {
+      "day": "2026-04-01",
+      "zone": "South",
+      "events": 2,
+      "meters": 1,
+      "wh": 750,
+      "peak_wh": 750,
+      "peak_share": 1.0,
+      "slots": 2,
+      "paired": 1,
+      "missing": 0,
+      "zero": 1,
+      "matched_wh": 350,
+      "run_seconds": 900,
+      "wh_per_hour": 1400.0,
+      "pair_rate": 0.5
+    },
+    {
+      "day": "2026-04-02",
+      "zone": "North",
+      "events": 1,
+      "meters": 1,
+      "wh": 0,
+      "peak_wh": 0,
+      "peak_share": null,
+      "slots": 1,
+      "paired": 0,
+      "missing": 0,
+      "zero": 1,
+      "matched_wh": 0,
+      "run_seconds": 0,
+      "wh_per_hour": null,
+      "pair_rate": 0.0
+    },
+    {
+      "day": "2026-04-02",
+      "zone": "South",
+      "events": 2,
+      "meters": 1,
+      "wh": 800,
+      "peak_wh": 200,
+      "peak_share": 0.25,
+      "slots": 2,
+      "paired": 2,
+      "missing": 0,
+      "zero": 0,
+      "matched_wh": 800,
+      "run_seconds": 1350,
+      "wh_per_hour": 2133.333333,
+      "pair_rate": 1.0
+    },
+    {
+      "day": "2026-04-01",
+      "zone": "ALL",
+      "events": 4,
+      "meters": 2,
+      "wh": 1050,
+      "peak_wh": 750,
+      "peak_share": 0.714286,
+      "slots": 4,
+      "paired": 2,
+      "missing": 1,
+      "zero": 1,
+      "matched_wh": 450,
+      "run_seconds": 1500,
+      "wh_per_hour": 1080.0,
+      "pair_rate": 0.5
+    },
+    {
+      "day": "2026-04-02",
+      "zone": "ALL",
+      "events": 3,
+      "meters": 2,
+      "wh": 800,
+      "peak_wh": 200,
+      "peak_share": 0.25,
+      "slots": 3,
+      "paired": 2,
+      "missing": 0,
+      "zero": 1,
+      "matched_wh": 800,
+      "run_seconds": 1350,
+      "wh_per_hour": 2133.333333,
+      "pair_rate": 0.666667
+    },
+    {
+      "day": "ALL",
+      "zone": "ALL",
+      "events": 7,
+      "meters": 2,
+      "wh": 1850,
+      "peak_wh": 950,
+      "peak_share": 0.513514,
+      "slots": 7,
+      "paired": 4,
+      "missing": 1,
+      "zero": 2,
+      "matched_wh": 1250,
+      "run_seconds": 2850,
+      "wh_per_hour": 1578.947368,
+      "pair_rate": 0.571429
+    }
+  ],
+  "detail": [
+    [
+      "2026-04-01",
+      "North",
+      "A01",
+      "2026-04-01T08:45:00Z",
+      1,
+      100,
+      0,
+      600
+    ],
+    [
+      "2026-04-01",
+      "South",
+      "A01",
+      "2026-04-01T09:00:00Z",
+      1,
+      350,
+      350,
+      900
+    ],
+    [
+      "2026-04-01",
+      "South",
+      "A01",
+      "2026-04-01T10:00:00Z",
+      1,
+      400,
+      400,
+      0
+    ],
+    [
+      "2026-04-01",
+      "North",
+      "A02",
+      "2026-04-01T12:00:00Z",
+      1,
+      200,
+      0,
+      null
+    ],
+    [
+      "2026-04-02",
+      "South",
+      "A01",
+      "2026-04-01T16:00:00Z",
+      1,
+      600,
+      0,
+      450
+    ],
+    [
+      "2026-04-02",
+      "North",
+      "A02",
+      "2026-04-01T16:00:00Z",
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      "2026-04-02",
+      "South",
+      "A01",
+      "2026-04-02T09:00:00Z",
+      1,
+      200,
+      200,
+      900
+    ]
+  ],
+  "joins": {
+    "raw": [
+      10,
+      2250
+    ],
+    "fragments": [
+      9,
+      2150
+    ],
+    "durations": [
+      7,
+      1850
+    ]
+  },
+  "runtime_only": [
+    [
+      "A02",
+      "2026-04-02T09:00:00Z",
+      180
+    ]
+  ],
+  "switches": [
+    {
+      "target": "original",
+      "injected": false,
+      "north_wh": 650,
+      "rows": 4
+    },
+    {
+      "target": "migrated",
+      "injected": true,
+      "north_wh": 650,
+      "rows": 4
+    },
+    {
+      "target": "migrated",
+      "injected": false,
+      "north_wh": 300,
+      "rows": 4
+    },
+    {
+      "target": "original",
+      "injected": true,
+      "north_wh": 300,
+      "rows": 4
+    },
+    {
+      "target": "original",
+      "injected": false,
+      "north_wh": 650,
+      "rows": 4
+    }
+  ],
+  "errors": {
+    "mapping_missing": "ValueError",
+    "mapping_duplicate": "ValueError",
+    "asset_duplicate": "ValueError",
+    "overlap": "IntegrityError",
+    "gap": "IntegrityError",
+    "segment_conflict": "ValueError",
+    "duration_over": "IntegrityError",
+    "negative_seconds": "ValueError",
+    "invalid_revision": "ValueError",
+    "negative_energy": "ValueError",
+    "version_conflict": "ValueError"
+  }
+}

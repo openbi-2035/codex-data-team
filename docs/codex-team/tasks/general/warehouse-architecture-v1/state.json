@@ -1,0 +1,26 @@
+{
+  "task_id": "warehouse-architecture-v1",
+  "business_domain": "通用数仓设计",
+  "complexity": "L2",
+  "status": "completed",
+  "current_stage": "文档独立复核与离线回归通过",
+  "contract_version": 1,
+  "artifact_version": "architecture-v1",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {
+    "quality": {
+      "status": "completed",
+      "output": "acceptance.md"
+    }
+  },
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "设计或入口变更后复验相关范围",
+  "reviewed_version": "architecture-v1"
+}

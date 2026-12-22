@@ -1,0 +1,47 @@
+任务目录 2
+任务目录 2
+warehouse-agent-rules completed 规则验收完成 角色变更时重跑配置校验
+{
+  "task_id": "warehouse-agent-rules",
+  "business_domain": "数仓架构治理",
+  "complexity": "L2",
+  "status": "completed",
+  "current_stage": "规则验收完成",
+  "contract_version": 1,
+  "artifact_version": "rules-v1",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {
+    "quality": {
+      "status": "completed",
+      "output": "roles/quality.md"
+    }
+  },
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "角色变更时重跑配置校验",
+  "reviewed_version": "rules-v1"
+}
+已校验状态文件 1
+test_cross_domain (__main__.WarehouseTests.test_cross_domain) ... ok
+test_index (__main__.WarehouseTests.test_index) ... ok
+test_record_isolation (__main__.WarehouseTests.test_record_isolation) ... ok
+test_resume (__main__.WarehouseTests.test_resume) ... ok
+test_sql_replay_and_metrics (__main__.WarehouseTests.test_sql_replay_and_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.163s
+
+OK
+3 个专项输入拒绝测试通过
+AGENTS.md 7 个引用有效
+scoped-rules.md 11 个引用有效
+README.md 5 个引用有效
+task.md 2 个引用有效
+acceptance.md 2 个引用有效
+quality.md 0 个引用有效

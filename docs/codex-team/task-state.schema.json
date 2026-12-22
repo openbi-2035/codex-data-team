@@ -1,0 +1,210 @@
+{
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complexity": {
+      "type": "string",
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "in_progress",
+        "blocked",
+        "awaiting_confirmation",
+        "awaiting_authorization",
+        "in_review",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "current_stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "analyst": {
+          "$ref": "#/$defs/role"
+        },
+        "architect": {
+          "$ref": "#/$defs/role"
+        },
+        "engineer": {
+          "$ref": "#/$defs/role"
+        },
+        "quality": {
+          "$ref": "#/$defs/role"
+        },
+        "operations": {
+          "$ref": "#/$defs/role"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "static_review": {
+          "$ref": "#/$defs/result"
+        },
+        "actual_query": {
+          "$ref": "#/$defs/result"
+        },
+        "dev_execution": {
+          "$ref": "#/$defs/result"
+        },
+        "production_comparison": {
+          "$ref": "#/$defs/result"
+        }
+      },
+      "required": [
+        "static_review",
+        "actual_query",
+        "dev_execution",
+        "production_comparison"
+      ],
+      "additionalProperties": false
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resolution": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "owner",
+          "description",
+          "resolution"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "task_id",
+    "business_domain",
+    "complexity",
+    "status",
+    "current_stage",
+    "contract_version",
+    "owner",
+    "environment",
+    "roles",
+    "verification",
+    "blockers",
+    "next_action"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "role": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "running",
+            "completed",
+            "blocked",
+            "failed",
+            "skipped"
+          ]
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "analyst",
+              "architect",
+              "engineer",
+              "quality",
+              "operations"
+            ]
+          }
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "通过",
+        "失败",
+        "未执行",
+        "不适用"
+      ]
+    }
+  }
+}

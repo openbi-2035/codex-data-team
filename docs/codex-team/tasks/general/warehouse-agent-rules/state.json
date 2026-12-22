@@ -1,0 +1,26 @@
+{
+  "task_id": "warehouse-agent-rules",
+  "business_domain": "数仓架构治理",
+  "complexity": "L2",
+  "status": "completed",
+  "current_stage": "规则验收完成",
+  "contract_version": 1,
+  "artifact_version": "rules-v1",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {
+    "quality": {
+      "status": "completed",
+      "output": "roles/quality.md"
+    }
+  },
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "角色变更时重跑配置校验",
+  "reviewed_version": "rules-v1"
+}

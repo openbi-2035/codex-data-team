@@ -1,0 +1,8 @@
+phase,day,zone,events,meters,wh,peak_wh,peak_share
+initial,2026-04-01,North,4,2,650,350,0.538462
+initial,2026-04-01,South,2,1,900,400,0.444444
+initial,2026-04-02,North,1,1,0,0,
+corrected,2026-04-01,North,3,2,650,350,0.538462
+corrected,2026-04-01,South,1,1,400,400,1.000000
+corrected,2026-04-02,North,1,1,0,0,
+corrected,2026-04-02,South,2,1,800,200,0.250000

@@ -1,0 +1,20 @@
+{
+  "task_id": "warehouse-records-v1",
+  "business_domain": "数仓元数据管理",
+  "complexity": "L2",
+  "status": "completed",
+  "current_stage": "本地自检完成",
+  "contract_version": 1,
+  "artifact_version": "records-v1",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {},
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "不适用",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "按新任务独立登记"
+}

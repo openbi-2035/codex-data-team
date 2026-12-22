@@ -1,0 +1,12 @@
+{
+  "initial": {"1": 150},
+  "late": {"1": 50, "2": 120},
+  "delete": {"2": 120},
+  "reverse_1": {"2": 120},
+  "reverse_2": {"2": 120},
+  "balance": 90,
+  "tags": 100,
+  "history": "B",
+  "rate": 0.8333333333333334,
+  "cross_domain": [["inventory", 2, 180, 1, 90], ["trade", 2, 200, 1, 100]]
+}
