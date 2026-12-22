@@ -13,6 +13,7 @@ python3 -B tools/codex-team/validate_agents.py
 python3 -B tools/codex-team/validate_task.py
 python3 -B tools/codex-team/build_task_index.py --check
 python3 -B tools/codex-team/test_integration.py
+python3 -B tests/energy/verify_schedule.py
 ```
 
 ## 项目结构
@@ -34,6 +35,7 @@ codex-data-team/
 │   └── codex-team/               协作流程、任务记录与验收证据
 ├── warehouse/energy/maxcompute/  设备能耗 DDL、ETL 与对账
 ├── tests/energy/                 V3 离线 SQL 验证
+├── tools/energy/                 DataWorks FlowSpec 模板生成
 └── tools/codex-team/             配置校验、任务索引与集成测试
 ```
 
@@ -95,6 +97,10 @@ ODS 保存来源记录和接入边界。DWD 按业务过程记录事实，DIM �
 总体达标率保持不变。核对分组计数才能发现归属错误。更多复算条件见[建模边界样例](docs/examples/checks.md)。
 
 ### 设备能耗数仓
+
+[V3.2 完整交付报告](docs/examples/energy/v3.2-dataworks-scheduling.md) · [V3.2 DataWorks 调度集成](warehouse/energy/maxcompute/scheduling/README.md) · [补数与故障恢复](warehouse/energy/maxcompute/scheduling/runbook.md) · [验收记录](docs/codex-team/tasks/general/meter-energy-v32/acceptance.md)
+
+V3.2 支持手动全量、指定基线增量、范围补数和日调度模板。运行 `python3 -B tools/energy/schedule.py warehouse/energy/maxcompute/scheduling/profiles/incremental.json --daily` 查看日调度依赖与参数。
 
 [V3.0 模型与字典](docs/examples/energy/README.md) · [V3.1 MaxCompute SQL 与 DataWorks 试跑说明](warehouse/energy/maxcompute/README.md)
 

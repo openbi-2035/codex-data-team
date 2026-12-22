@@ -24,6 +24,14 @@
     "blockers": []
   },
   {
+    "task_id": "meter-energy-v32",
+    "entry": "general/meter-energy-v32/task.md",
+    "status": "completed",
+    "stage": "V3.2 调度集成离线验收通过",
+    "next_action": "V3.3 按授权核实 DEV 绑定及实际工作流行为",
+    "blockers": []
+  },
+  {
     "task_id": "warehouse-agent-rules",
     "entry": "general/warehouse-agent-rules/task.md",
     "status": "completed",

@@ -1,0 +1,14 @@
+{
+  "datasource": "<MAXCOMPUTE_DATASOURCE>",
+  "owner": "<OWNER_ID>",
+  "resource_group": "<RESOURCE_GROUP_ID>",
+  "folder": "energy/v32",
+  "namespace": "<OUTPUT_NAMESPACE>",
+  "inputs": {
+    "ods_device_asset_df": "<ASSET_READY_OUTPUT>",
+    "ods_device_zone_df": "<ZONE_READY_OUTPUT>",
+    "ods_energy_meter_event_di": "<EVENTS_READY_OUTPUT>",
+    "ods_device_runtime_di": "<RUNTIME_READY_OUTPUT>",
+    "ctl_energy_input": "<MANIFEST_READY_OUTPUT>"
+  }
+}

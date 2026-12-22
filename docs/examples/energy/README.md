@@ -4,12 +4,19 @@
 
 设施调度员需要查看每日分区和全区用电量、峰段占比和单位运行小时耗电。设备可能迁移区域，网关可能重复、补传或撤销记录。运营人员还需要识别时长缺测、零秒和只报时长的设备。V3.0 定义数据契约，V3.1 用 16 张表、12 个转换节点和独立校验查询实现同一契约。
 
+## V3.2 调度与恢复
+
+[节点、FlowSpec 与 DAG](../../../warehouse/energy/maxcompute/scheduling/README.md) · [补数重跑手册](../../../warehouse/energy/maxcompute/scheduling/runbook.md) · [离线验收](../../codex-team/tasks/general/meter-energy-v32/acceptance.md)
+
+保留完整输入快照和 `pt='${bizdate}'`。比较两期有效明细，重算受影响日的设备时段，再统一计算全区和全期指标。运行 `python3 -B tests/energy/verify_schedule.py` 验证生成的节点与故障恢复。
+
 ## 完整案例文档
 
 | 文档 | 阅读内容 |
 | --- | --- |
 | [数仓建模与 DataWorks ETL 开发方案](design-and-dataworks.md) | 十四章，涵盖业务需求、字段设计、业务日分区 SQL、调度依赖与增量方案 |
 | [交付成果、本地集成测试与独立验收](delivery-and-acceptance.md) | 九章，涵盖 V3.1 快照实现、SQL 文件、三份结果、验收记录与版本状态 |
+| [V3.2 DataWorks 调度集成与离线验收](v3.2-dataworks-scheduling.md) | 十章，涵盖节点配置、调度参数、依赖 DAG、增量控制、补数重跑和独立验收 |
 
 ## 复现
 

@@ -1,3 +1,4 @@
+import argparse
 import csv
 from pathlib import Path
 
@@ -18,8 +19,7 @@ def read_rows(name):
         return next(rows), list(rows)
 
 
-def seed_sql(name, table):
-    fields, rows = read_rows(name)
+def load_sql(name, table, fields, rows):
     queries = []
     for row in rows:
         if any(not value or any(c in value for c in "'\\$;\n\r") for value in row):
@@ -29,6 +29,16 @@ def seed_sql(name, table):
     return "INSERT OVERWRITE TABLE " + table + " PARTITION (pt='${bizdate}')\n" + '\nUNION ALL\n'.join(queries) + ';'
 
 
+def seed_sql(name, table):
+    return load_sql(name, table, *read_rows(name))
+
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--first-batch', action='store_true', help='事件只装载批次 1，其余三表保持完整')
+    args = parser.parse_args()
     for source, target in SOURCES.items():
-        print(seed_sql(source, target))
+        fields, rows = read_rows(source)
+        if args.first_batch and source == 'events':
+            rows = [r for r in rows if r[fields.index('batch')] == '1']
+        print(load_sql(source, target, fields, rows))

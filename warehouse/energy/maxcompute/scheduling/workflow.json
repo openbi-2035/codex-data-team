@@ -1,0 +1,45 @@
+{
+  "version": "energy-v3.2",
+  "node_type": "ODPS_SQL",
+  "schedule": {
+    "cycle": "day", "timezone": "Asia/Shanghai", "cron": "00 00 02 * * ?",
+    "instance_mode": "T+1", "automatic_retries": 0,
+    "daily_parameters": {"bizdate": "$bizdate", "prev_pt": "${yyyymmdd-1}"},
+    "previous_cycle": {"node": "open_batch", "depends_on": "ready", "mode": "incremental"}
+  },
+  "external_inputs": [
+    "ods_device_asset_df", "ods_device_zone_df", "ods_energy_meter_event_di", "ods_device_runtime_di"
+  ],
+  "nodes": {
+    "open_batch": {"daily": "scheduling/control/daily_open.sql", "check": "scheduling/control/open.sql", "needs": []},
+    "baseline": {"check": "scheduling/control/previous.sql", "needs": ["open_batch"], "delta_only": true},
+    "snapshot": {"daily": "scheduling/control/daily_snapshot.sql", "check": "dqc/00_snapshot.sql", "needs": ["open_batch"], "delta_needs": ["baseline"]},
+    "source": {"check": "dqc/01_source.sql", "needs": ["snapshot"]},
+    "asset": {"write": "etl/01_asset.sql", "needs": ["source"]},
+    "zone_check": {"check": "dqc/02_zone.sql", "needs": ["asset"]},
+    "zone": {"write": "etl/02_zone.sql", "needs": ["zone_check"]},
+    "event_check": {"check": "dqc/03_versions.sql", "needs": ["asset"]},
+    "versions": {"write": "etl/03_versions.sql", "needs": ["event_check"]},
+    "history_check": {"check": "scheduling/control/versions.sql", "needs": ["versions"], "delta_only": true},
+    "match_check": {"check": "dqc/04_event.sql", "needs": ["zone", "versions"], "delta_needs": ["history_check"]},
+    "events": {"write": "etl/04_event.sql", "needs": ["match_check"]},
+    "segment_check": {"check": "dqc/05_runtime.sql", "needs": ["asset"]},
+    "segments": {"write": "etl/05_runtime.sql", "needs": ["segment_check"]},
+    "changes": {"write": "scheduling/incremental/changes.sql", "needs": ["events", "segments"], "delta_only": true},
+    "window_check": {"check": "scheduling/incremental/guard.sql", "needs": ["changes"], "delta_only": true},
+    "days": {"write": "scheduling/incremental/days.sql", "needs": ["window_check"], "delta_only": true},
+    "energy_slot": {"write": "etl/06_energy_slot.sql", "needs": ["events"], "delta_needs": ["days"], "delta_write": "scheduling/incremental/energy.sql"},
+    "runtime_slot": {"write": "etl/07_runtime_slot.sql", "needs": ["segments"], "delta_needs": ["days"], "delta_write": "scheduling/incremental/runtime.sql"},
+    "slot_check": {"check": "dqc/08_slot.sql", "needs": ["energy_slot", "runtime_slot"]},
+    "slot_balance": {"check": "scheduling/control/slots.sql", "needs": ["energy_slot", "runtime_slot"]},
+    "efficiency": {"write": "etl/08_efficiency.sql", "needs": ["slot_check", "slot_balance"]},
+    "daily": {"write": "etl/09_zone.sql", "needs": ["efficiency"]},
+    "zone_ads": {"write": "etl/10_zone_dashboard.sql", "needs": ["daily"]},
+    "device_ads": {"write": "etl/11_device_dashboard.sql", "needs": ["efficiency"]},
+    "quality_ads": {"write": "etl/12_quality.sql", "needs": ["efficiency"]},
+    "dashboard_check": {"check": "dqc/13_dashboard.sql", "needs": ["zone_ads"]},
+    "reconcile": {"write": "scheduling/control/reconcile.sql", "needs": ["zone_ads"]},
+    "balance": {"check": "scheduling/control/balance.sql", "needs": ["reconcile"]},
+    "ready": {"daily": "scheduling/control/daily_commit.sql", "write": "scheduling/control/commit.sql", "needs": ["dashboard_check", "balance", "device_ads", "quality_ads"]}
+  }
+}

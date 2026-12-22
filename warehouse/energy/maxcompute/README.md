@@ -4,6 +4,8 @@
 
 本目录提供 ODPS SQL 节点源文件。以完整合成快照重建一次两日结果，便于对照增量实现。未绑定任何工作空间。仅在明确授权的隔离开发项目内试跑，检查同名表结构与分区，已有表的结构差异不会由 IF NOT EXISTS 修复。
 
+后续版本见 [V3.2 调度集成](scheduling/README.md) 与 [补数重跑](scheduling/runbook.md)。以下步骤用于独立复现 V3.1 全量基线。
+
 ## 试跑顺序
 
 1. 在 DataWorks 选择已关联目标 MaxCompute 开发项目的 ODPS SQL 节点，核实计算资源、读写权限、类型版本与 DECIMAL 2.0 支持。按顺序建表 [01](ddl/01_source.sql)、[02](ddl/02_serving.sql)。多条 DDL 可逐条执行。核对列顺序，静态分区列不出现在数据投影中。

@@ -1,0 +1,4 @@
+batch_id,run_mode,prev_pt,window_start,window_end,assets_rows,zones_v2_rows,events_rows,runtime_rows,status_code,pt
+energy_01,full,NONE,NONE,NONE,2,3,8,10,READY,20260401
+energy_02,incremental,20260401,NONE,NONE,2,3,13,10,READY,20260402
+energy_03,backfill,20260402,2026-04-02,2026-04-02,2,3,13,10,READY,20260403

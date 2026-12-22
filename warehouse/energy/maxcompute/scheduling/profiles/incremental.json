@@ -1,0 +1,5 @@
+{
+  "run_mode": "incremental", "bizdate": "20260402", "batch_id": "energy_02",
+  "prev_pt": "20260401", "window_start": "NONE", "window_end": "NONE",
+  "assets_rows": 2, "zones_v2_rows": 3, "events_rows": 13, "runtime_rows": 10
+}

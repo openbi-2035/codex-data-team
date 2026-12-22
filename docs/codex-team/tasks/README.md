@@ -11,6 +11,7 @@
 | [meter-energy-e2e](general/meter-energy-e2e/task.md) | completed | 本地独立验收通过 |  | 口径或实现变化后复验 |
 | [meter-energy-v2](general/meter-energy-v2/task.md) | completed | 离线独立验收通过 |  | 变更契约或实现后复验 |
 | [meter-energy-v3](general/meter-energy-v3/task.md) | completed | V3.0 建模与 V3.1 离线验收完成 |  | 后续按授权开展调度集成和云端 DEV 验证 |
+| [meter-energy-v32](general/meter-energy-v32/task.md) | completed | V3.2 调度集成离线验收通过 |  | V3.3 按授权核实 DEV 绑定及实际工作流行为 |
 | [warehouse-agent-rules](general/warehouse-agent-rules/task.md) | completed | 规则验收完成 |  | 角色变更时重跑配置校验 |
 | [warehouse-architecture-v1](general/warehouse-architecture-v1/task.md) | completed | 文档独立复核与离线回归通过 |  | 设计或入口变更后复验相关范围 |
 | [warehouse-records-v1](general/warehouse-records-v1/task.md) | completed | 本地自检完成 |  | 按新任务独立登记 |

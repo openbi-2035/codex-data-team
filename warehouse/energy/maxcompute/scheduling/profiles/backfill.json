@@ -1,0 +1,5 @@
+{
+  "run_mode": "backfill", "bizdate": "20260403", "batch_id": "energy_03",
+  "prev_pt": "20260402", "window_start": "2026-04-02", "window_end": "2026-04-02",
+  "assets_rows": 2, "zones_v2_rows": 3, "events_rows": 13, "runtime_rows": 10
+}
