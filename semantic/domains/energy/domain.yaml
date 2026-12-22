@@ -1,0 +1,9 @@
+id: energy
+name: 设备能耗
+owner: 设施运营负责人
+technical_owner: 能耗数仓开发负责人
+timezone: Asia/Shanghai
+partition: pt
+catalog: warehouse/energy/metrics/catalog.json
+fact: efficiency
+status: OFFLINE

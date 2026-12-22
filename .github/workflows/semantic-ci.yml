@@ -1,0 +1,46 @@
+name: Semantic CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r semantic/requirements.txt
+      - name: 核对目标分支冻结记录
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          git show "$BASE_SHA:warehouse/energy/metrics/versions.lock.json" > "$RUNNER_TEMP/v4.json"
+          python -B tools/metrics/registry.py --baseline "$RUNNER_TEMP/v4.json"
+          lock=semantic/domains/energy/versions.lock.json
+          if git cat-file -e "$BASE_SHA:$lock"; then
+            git show "$BASE_SHA:$lock" > "$RUNNER_TEMP/v5.json"
+            python -B -m semantic.cli validate --baseline "$RUNNER_TEMP/v5.json"
+          fi
+      - name: 验证资产、两套基线与拒绝条件
+        run: |
+          python -B -m semantic.cli validate
+          python -B -m semantic.cli verify
+          python -B -m unittest discover -s tests/semantic -v
+      - name: 复验原指标、快照、调度与团队工具
+        run: |
+          python -B tools/metrics/registry.py
+          python -B tests/energy/metrics/verify_metrics.py
+          python -B tests/energy/verify.py
+          python -B tests/energy/verify_schedule.py
+          python -B tools/codex-team/validate_task.py
+          python -B tools/codex-team/build_task_index.py --check
+          python -B tools/codex-team/test_integration.py

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "domain",
+    "asset_version",
+    "compiler",
+    "zone",
+    "device",
+    "status"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    },
+    "domain": {
+      "enum": [
+        "energy"
+      ]
+    },
+    "asset_version": {
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "compiler": {
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "zone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "status": {
+      "enum": [
+        "OFFLINE"
+      ]
+    }
+  }
+}

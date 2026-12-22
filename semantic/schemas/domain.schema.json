@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "owner",
+    "technical_owner",
+    "name",
+    "timezone",
+    "catalog",
+    "partition",
+    "fact",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "enum": [
+        "energy"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "technical_owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "timezone": {
+      "enum": [
+        "Asia/Shanghai"
+      ]
+    },
+    "catalog": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "partition": {
+      "enum": [
+        "pt"
+      ]
+    },
+    "fact": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "status": {
+      "enum": [
+        "OFFLINE"
+      ]
+    }
+  }
+}

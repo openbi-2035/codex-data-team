@@ -1,0 +1,37 @@
+device_mapping:
+  left: event
+  right: device
+  keys:
+  - asset_id
+  - pt
+  cardinality: many_to_one
+  node: 03_versions
+  interval: &id001 []
+  fanout: reject
+  missing: reject
+historical_zone:
+  left: event
+  right: history
+  keys:
+  - asset_id
+  - pt
+  cardinality: many_to_one
+  node: 04_event
+  interval:
+  - slot_utc
+  - start_utc
+  - end_utc
+  fanout: reject
+  missing: reject
+energy_runtime:
+  left: energy_slot
+  right: runtime_slot
+  keys:
+  - asset_id
+  - slot_utc
+  - pt
+  cardinality: one_to_optional_one
+  node: 08_efficiency
+  interval: *id001
+  fanout: reject
+  missing: preserve_left

@@ -1,0 +1,345 @@
+ods_device_asset_df:
+  columns:
+    gateway: STRING
+    meter: STRING
+    asset: STRING
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers: []
+ods_device_zone_df:
+  columns:
+    asset: STRING
+    start_utc: STRING
+    end_utc: STRING
+    zone: STRING
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers: []
+ods_energy_meter_event_di:
+  columns:
+    batch: STRING
+    gateway: STRING
+    event_id: STRING
+    rev: STRING
+    op: STRING
+    meter: STRING
+    ts_utc: STRING
+    wh: STRING
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers: []
+ods_device_runtime_di:
+  columns:
+    gateway: STRING
+    meter: STRING
+    ts_utc: STRING
+    segment: STRING
+    seconds: STRING
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers: []
+dim_device_asset_df:
+  columns:
+    gateway_id: STRING
+    meter_id: STRING
+    asset_id: STRING
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers:
+  - path: etl/01_asset.sql
+    inputs:
+    - ods_device_asset_df
+dim_device_zone_his:
+  columns:
+    asset_id: STRING
+    start_utc: STRING
+    end_utc: STRING
+    zone_code: STRING
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers:
+  - path: etl/02_zone.sql
+    inputs:
+    - ods_device_zone_df
+dwd_energy_meter_event_version_di:
+  columns:
+    gateway_id: STRING
+    event_id: STRING
+    revision: BIGINT
+    op_type: STRING
+    asset_id: STRING
+    slot_utc: STRING
+    energy_wh: BIGINT
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers:
+  - path: etl/03_versions.sql
+    inputs:
+    - dim_device_asset_df
+    - ods_energy_meter_event_di
+dwd_energy_meter_event_di:
+  columns:
+    gateway_id: STRING
+    event_id: STRING
+    revision: BIGINT
+    asset_id: STRING
+    zone_code: STRING
+    slot_utc: STRING
+    biz_day: STRING
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers:
+  - path: etl/04_event.sql
+    inputs:
+    - dim_device_zone_his
+    - dwd_energy_meter_event_version_di
+dwd_device_runtime_segment_di:
+  columns:
+    asset_id: STRING
+    slot_utc: STRING
+    segment_id: STRING
+    biz_day: STRING
+    run_seconds: BIGINT
+    pt: STRING
+  ddl: ddl/01_source.sql
+  producers:
+  - path: etl/05_runtime.sql
+    inputs:
+    - dim_device_asset_df
+    - ods_device_runtime_di
+dws_energy_device_slot_1d:
+  columns:
+    asset_id: STRING
+    slot_utc: STRING
+    biz_day: STRING
+    zone_code: STRING
+    event_cnt: BIGINT
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/06_energy_slot.sql
+    inputs:
+    - dwd_energy_meter_event_di
+  - path: scheduling/incremental/energy.sql
+    inputs:
+    - ctl_energy_affected_date
+    - dwd_energy_meter_event_di
+    - dws_energy_device_slot_1d
+dws_runtime_device_slot_1d:
+  columns:
+    asset_id: STRING
+    slot_utc: STRING
+    biz_day: STRING
+    run_seconds: BIGINT
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/07_runtime_slot.sql
+    inputs:
+    - dwd_device_runtime_segment_di
+  - path: scheduling/incremental/runtime.sql
+    inputs:
+    - ctl_energy_affected_date
+    - dwd_device_runtime_segment_di
+    - dws_runtime_device_slot_1d
+dws_energy_device_efficiency_1d:
+  columns:
+    asset_id: STRING
+    slot_utc: STRING
+    biz_day: STRING
+    zone_code: STRING
+    event_cnt: BIGINT
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    run_seconds: BIGINT
+    is_paired: BIGINT
+    is_missing: BIGINT
+    is_zero: BIGINT
+    matched_energy_wh: BIGINT
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/08_efficiency.sql
+    inputs:
+    - dws_energy_device_slot_1d
+    - dws_runtime_device_slot_1d
+dws_energy_zone_1d:
+  columns:
+    biz_day: STRING
+    zone_code: STRING
+    event_cnt: BIGINT
+    device_cnt: BIGINT
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    slot_cnt: BIGINT
+    paired_slot_cnt: BIGINT
+    missing_slot_cnt: BIGINT
+    zero_slot_cnt: BIGINT
+    matched_energy_wh: BIGINT
+    run_seconds: BIGINT
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/09_zone.sql
+    inputs:
+    - dws_energy_device_efficiency_1d
+ads_energy_zone_dashboard_1d:
+  columns:
+    biz_day: STRING
+    zone_code: STRING
+    event_cnt: BIGINT
+    device_cnt: BIGINT
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    peak_share: DECIMAL(30,6)
+    slot_cnt: BIGINT
+    paired_slot_cnt: BIGINT
+    missing_slot_cnt: BIGINT
+    zero_slot_cnt: BIGINT
+    matched_energy_wh: BIGINT
+    run_seconds: BIGINT
+    wh_per_hour: DECIMAL(30,6)
+    pair_rate: DECIMAL(30,6)
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/10_zone_dashboard.sql
+    inputs:
+    - dws_energy_zone_1d
+ads_energy_device_dashboard_1d:
+  columns:
+    biz_day: STRING
+    asset_id: STRING
+    energy_wh: BIGINT
+    slot_cnt: BIGINT
+    paired_slot_cnt: BIGINT
+    matched_energy_wh: BIGINT
+    run_seconds: BIGINT
+    wh_per_hour: DECIMAL(30,6)
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/11_device_dashboard.sql
+    inputs:
+    - dws_energy_device_efficiency_1d
+ads_energy_quality_1d:
+  columns:
+    biz_day: STRING
+    asset_id: STRING
+    slot_utc: STRING
+    issue_code: STRING
+    energy_wh: BIGINT
+    run_seconds: BIGINT
+    pt: STRING
+  ddl: ddl/02_serving.sql
+  producers:
+  - path: etl/12_quality.sql
+    inputs:
+    - dws_energy_device_efficiency_1d
+    - dws_energy_device_slot_1d
+    - dws_runtime_device_slot_1d
+ads_energy_zone_dashboard_v2_1d:
+  columns:
+    biz_day: STRING
+    zone_code: STRING
+    event_cnt: BIGINT
+    device_cnt: BIGINT
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    peak_share: DECIMAL(30,6)
+    slot_cnt: BIGINT
+    paired_slot_cnt: BIGINT
+    missing_slot_cnt: BIGINT
+    zero_slot_cnt: BIGINT
+    matched_energy_wh: BIGINT
+    run_seconds: BIGINT
+    wh_per_hour: DECIMAL(30,6)
+    pair_rate: DECIMAL(30,6)
+    pt: STRING
+  ddl: metrics/ddl.sql
+  producers:
+  - path: metrics/zone_v2.sql
+    inputs:
+    - ads_energy_zone_dashboard_1d
+    - dws_energy_device_efficiency_1d
+ctl_energy_reconcile:
+  columns:
+    biz_day: STRING
+    zone_code: STRING
+    event_diff: BIGINT
+    wh_diff: BIGINT
+    peak_diff: BIGINT
+    pt: STRING
+  ddl: scheduling/control/ddl.sql
+  producers:
+  - path: scheduling/control/reconcile.sql
+    inputs:
+    - ads_energy_zone_dashboard_1d
+    - dwd_energy_meter_event_di
+ctl_energy_batch:
+  columns:
+    batch_id: STRING
+    run_mode: STRING
+    prev_pt: STRING
+    window_start: STRING
+    window_end: STRING
+    assets_rows: BIGINT
+    zones_v2_rows: BIGINT
+    events_rows: BIGINT
+    runtime_rows: BIGINT
+    status_code: STRING
+    pt: STRING
+  ddl: scheduling/control/ddl.sql
+  producers:
+  - path: scheduling/control/commit.sql
+    inputs: []
+  - path: scheduling/control/daily_commit.sql
+    inputs:
+    - ctl_energy_input
+ctl_energy_input:
+  columns:
+    batch_id: STRING
+    assets_rows: BIGINT
+    zones_v2_rows: BIGINT
+    events_rows: BIGINT
+    runtime_rows: BIGINT
+    pt: STRING
+  ddl: scheduling/control/ddl.sql
+  producers: []
+ctl_energy_event_change:
+  columns:
+    fact_type: STRING
+    change_side: STRING
+    gateway_id: STRING
+    event_id: STRING
+    revision: BIGINT
+    asset_id: STRING
+    slot_utc: STRING
+    segment_id: STRING
+    biz_day: STRING
+    zone_code: STRING
+    energy_wh: BIGINT
+    peak_energy_wh: BIGINT
+    run_seconds: BIGINT
+    pt: STRING
+  ddl: scheduling/incremental/ddl.sql
+  producers:
+  - path: scheduling/incremental/changes.sql
+    inputs:
+    - dwd_device_runtime_segment_di
+    - dwd_energy_meter_event_di
+ctl_energy_affected_date:
+  columns:
+    biz_day: STRING
+    pt: STRING
+  ddl: scheduling/incremental/ddl.sql
+  producers:
+  - path: scheduling/incremental/days.sql
+    inputs:
+    - ctl_energy_event_change
+    - dwd_device_runtime_segment_di
+    - dwd_energy_meter_event_di

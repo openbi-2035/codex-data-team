@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "field",
+      "kind",
+      "reserved"
+    ],
+    "properties": {
+      "field": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "kind": {
+        "enum": [
+          "date",
+          "utc",
+          "code"
+        ]
+      },
+      "reserved": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "uniqueItems": true,
+        "minItems": 0,
+        "maxItems": 100
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "left",
+      "right",
+      "keys",
+      "interval",
+      "cardinality",
+      "node",
+      "fanout",
+      "missing"
+    ],
+    "properties": {
+      "left": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "right": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "keys": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "uniqueItems": true,
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "interval": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "uniqueItems": true,
+        "minItems": 0,
+        "maxItems": 100
+      },
+      "cardinality": {
+        "enum": [
+          "many_to_one",
+          "one_to_optional_one"
+        ]
+      },
+      "node": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "fanout": {
+        "enum": [
+          "reject"
+        ]
+      },
+      "missing": {
+        "enum": [
+          "reject",
+          "preserve_left"
+        ]
+      }
+    }
+  }
+}

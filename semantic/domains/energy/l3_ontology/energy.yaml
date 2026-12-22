@@ -1,0 +1,40 @@
+objects:
+  Device:
+    entity: device
+    actions:
+    - inspect_lineage
+    - query_energy
+  ZoneAssignment:
+    entity: history
+    actions:
+    - inspect_lineage
+    - query_energy
+  EnergyEvent:
+    entity: event
+    actions:
+    - inspect_lineage
+  RuntimeSegment:
+    entity: segment
+    actions:
+    - inspect_lineage
+  EnergySlot:
+    entity: energy_slot
+    actions:
+    - inspect_lineage
+    - query_energy
+  RuntimeSlot:
+    entity: runtime_slot
+    actions:
+    - inspect_lineage
+  Efficiency:
+    entity: efficiency
+    actions:
+    - inspect_lineage
+relationships:
+  measured_by: device_mapping
+  belongs_at_event_time: historical_zone
+  paired_with: energy_runtime
+constraints:
+- 按同一快照解析身份
+- 区域按事件时间唯一归属
+- 运行时段至多匹配一次

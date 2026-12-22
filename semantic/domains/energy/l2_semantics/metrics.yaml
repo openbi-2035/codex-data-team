@@ -1,0 +1,39 @@
+energy.event_cnt:
+  op: sum
+  field: event_cnt
+energy.device_cnt:
+  op: count_distinct
+  field: asset_id
+energy.energy_wh:
+  op: sum
+  field: energy_wh
+energy.peak_energy_wh:
+  op: peak
+  field: energy_wh
+energy.peak_share:
+  op: ratio
+  field: ''
+energy.slot_cnt:
+  op: count
+  field: asset_id
+energy.paired_slot_cnt:
+  op: sum
+  field: is_paired
+energy.missing_slot_cnt:
+  op: sum
+  field: is_missing
+energy.zero_slot_cnt:
+  op: sum
+  field: is_zero
+energy.matched_energy_wh:
+  op: sum
+  field: matched_energy_wh
+energy.run_seconds:
+  op: sum
+  field: run_seconds
+energy.wh_per_hour:
+  op: ratio
+  field: ''
+energy.pair_rate:
+  op: ratio
+  field: ''

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "service",
+      "dimensions",
+      "relations"
+    ],
+    "properties": {
+      "service": {
+        "enum": [
+          "zone",
+          "device"
+        ]
+      },
+      "dimensions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "uniqueItems": true,
+        "minItems": 1,
+        "maxItems": 100
+      },
+      "relations": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "uniqueItems": true,
+        "minItems": 1,
+        "maxItems": 100
+      }
+    }
+  }
+}

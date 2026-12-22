@@ -1,0 +1,33 @@
+{
+  "task_id": "meter-energy-v5",
+  "business_domain": "设备能耗",
+  "complexity": "L3",
+  "status": "completed",
+  "current_stage": "语义资产、编译与离线验算通过",
+  "contract_version": 6,
+  "artifact_version": "energy-v5.2",
+  "owner": "总控",
+  "environment": "offline",
+  "roles": {
+    "engineer": {
+      "status": "completed",
+      "output": "roles/engineer.md"
+    },
+    "quality": {
+      "status": "completed",
+      "depends_on": [
+        "engineer"
+      ],
+      "output": "roles/quality.md"
+    }
+  },
+  "verification": {
+    "static_review": "通过",
+    "actual_query": "不适用",
+    "dev_execution": "未执行",
+    "production_comparison": "不适用"
+  },
+  "blockers": [],
+  "next_action": "托管 CI 与目标环境验证按授权开展",
+  "reviewed_version": "energy-v5.2"
+}

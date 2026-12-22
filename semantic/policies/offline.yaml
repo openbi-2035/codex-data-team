@@ -1,0 +1,14 @@
+allowed_models:
+- energy_zone
+- energy_device
+- energy_efficiency
+snapshots:
+- '20260401'
+- '20260402'
+max_rows: 1000
+zones:
+- North
+- South
+devices:
+- A01
+- A02

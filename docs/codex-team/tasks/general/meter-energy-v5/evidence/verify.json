@@ -1,0 +1,14 @@
+{
+  "1.0.0": {
+    "zone-1.0.0/materialized": 7,
+    "zone-1.0.0/aggregate_from_fact": 7,
+    "device-1.0.0/materialized": 4,
+    "device-1.0.0/aggregate_from_fact": 4
+  },
+  "2.0.0": {
+    "zone-2.0.0/materialized": 7,
+    "zone-2.0.0/aggregate_from_fact": 7,
+    "device-1.0.0/materialized": 4,
+    "device-1.0.0/aggregate_from_fact": 4
+  }
+}

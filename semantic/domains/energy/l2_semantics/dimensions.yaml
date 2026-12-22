@@ -1,0 +1,18 @@
+energy.business_day:
+  field: biz_day
+  kind: date
+  reserved:
+  - ALL
+energy.device:
+  field: asset_id
+  kind: code
+  reserved: []
+energy.zone:
+  field: zone_code
+  kind: code
+  reserved:
+  - ALL
+energy.time_slot:
+  field: slot_utc
+  kind: utc
+  reserved: []

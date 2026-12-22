@@ -1,0 +1,8 @@
+runtime_status:
+  PAIRED: 运行秒数大于零
+  MISSING: 无对应运行记录
+  ZERO: 运行秒数为零
+  RUNTIME_ONLY: 仅有运行片段，见异常明细，排除于用电时段模型
+event_operation:
+  U: 有效完整后像
+  D: 撤销

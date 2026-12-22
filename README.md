@@ -2,7 +2,7 @@
 
 本项目为数仓设计、开发、验收和运维人员提供通用建模规范、数据契约模板和 Codex 协作流程。接入新业务域时，先明确消费者需要的结果和每行数据的含义，再确定维度、指标、更新方式与验收条件。
 
-[数仓架构](docs/architecture/README.md) · [数据契约模板](docs/architecture/contract.md) · [团队协作](docs/codex-team/README.md) · [任务索引](docs/codex-team/tasks/README.md)
+[数仓架构](docs/architecture/README.md) · [数据契约模板](docs/architecture/contract.md) · [语义层设计](docs/semantic/README.md) · [团队协作](docs/codex-team/README.md) · [任务索引](docs/codex-team/tasks/README.md)
 
 ## 项目目标
 
@@ -10,7 +10,7 @@
 
 ## 工程校验
 
-在仓库根目录使用 Python 3.11 或更高版本运行。校验脚本使用 Python 标准库。
+在仓库根目录使用 Python 3.11 或更高版本运行。下列团队工具使用 Python 标准库。[语义层运行和验算](semantic/README.md) 另需安装其依赖。
 
 ```sh
 python3 -B tools/codex-team/validate_agents.py
@@ -35,6 +35,8 @@ codex-data-team/
 │   ├── operations/               调度、重放与恢复
 │   ├── platforms/                物理设计与平台适配
 │   └── codex-team/               协作流程、任务记录与验收证据
+├── semantic/                     语义资产、查询编译与验算
+├── tests/semantic/               语义集成与原始输入复算
 ├── warehouse/                    案例目录、日达标率契约与建模边界样例
 │   └── energy/                   设备能耗模型、字典与交付报告
 │       └── maxcompute/           SQL 与 DataWorks 调度配置

@@ -1,0 +1,29 @@
+energy_zone:
+  service: zone
+  dimensions:
+  - energy.business_day
+  - energy.zone
+  relations:
+  - device_mapping
+  - historical_zone
+  - energy_runtime
+energy_device:
+  service: device
+  dimensions:
+  - energy.business_day
+  - energy.device
+  relations:
+  - device_mapping
+  - historical_zone
+  - energy_runtime
+energy_efficiency:
+  service: zone
+  dimensions:
+  - energy.business_day
+  - energy.device
+  - energy.zone
+  - energy.time_slot
+  relations:
+  - device_mapping
+  - historical_zone
+  - energy_runtime

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "op",
+      "field"
+    ],
+    "properties": {
+      "op": {
+        "enum": [
+          "sum",
+          "count",
+          "count_distinct",
+          "ratio",
+          "peak"
+        ]
+      },
+      "field": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]*$"
+      }
+    }
+  }
+}

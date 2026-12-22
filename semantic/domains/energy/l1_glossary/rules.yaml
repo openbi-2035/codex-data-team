@@ -1,0 +1,18 @@
+event_revision:
+  node: 03_versions
+  rule: 同一网关与事件编号的同版本内容必须一致，去除重复投递
+event_status:
+  node: 04_event
+  rule: 网关内对事件取最大 revision 后仅保留 U，按 UTC+8 计算业务日，区域区间左闭右开
+runtime:
+  node: 05_runtime
+  rule: 资产、时段、片段去重，时段合计 0 至 900 秒
+pairing:
+  node: 08_efficiency
+  rule: 先聚合至资产刻钟，再以用电侧左关联。正秒配对，缺测与零值独立
+peak:
+  node: zone_v2
+  rule: 按所选指标版本的 window 左闭右开取北京时间整小时。旧版在 04_event 中计算
+ratio:
+  node: 10_zone_dashboard
+  rule: 按目标范围汇总组件后再除，零分母 NULL，六位小数

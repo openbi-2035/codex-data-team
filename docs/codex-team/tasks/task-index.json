@@ -48,6 +48,14 @@
     "blockers": []
   },
   {
+    "task_id": "meter-energy-v5",
+    "entry": "general/meter-energy-v5/task.md",
+    "status": "completed",
+    "stage": "语义资产、编译与离线验算通过",
+    "next_action": "托管 CI 与目标环境验证按授权开展",
+    "blockers": []
+  },
+  {
     "task_id": "warehouse-agent-rules",
     "entry": "general/warehouse-agent-rules/task.md",
     "status": "completed",

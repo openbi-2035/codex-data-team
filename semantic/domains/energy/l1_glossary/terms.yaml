@@ -1,0 +1,92 @@
+energy.event_cnt:
+  name: 有效用电事件数
+  aliases:
+  - 事件数
+  definition: 引用所选发布清单对应版本的 formula
+energy.device_cnt:
+  name: 用电设备数
+  aliases:
+  - 设备数
+  - 用电设备数量
+  definition: 引用所选发布清单对应版本的 formula
+energy.energy_wh:
+  name: 用电量
+  aliases:
+  - 耗电量
+  - 总用电量
+  - 电量
+  - 能耗
+  definition: 引用所选发布清单对应版本的 formula
+energy.peak_energy_wh:
+  name: 峰段用电量
+  aliases:
+  - 峰电量
+  - 高峰用电量
+  definition: 引用所选发布清单对应版本的 formula
+energy.peak_share:
+  name: 峰段用电占比
+  aliases:
+  - 峰电占比
+  - 峰段占比
+  definition: 引用所选发布清单对应版本的 formula
+energy.slot_cnt:
+  name: 用电时段数
+  aliases:
+  - 刻钟数
+  definition: 引用所选发布清单对应版本的 formula
+energy.paired_slot_cnt:
+  name: 有效配对时段数
+  aliases:
+  - 配对数
+  definition: 引用所选发布清单对应版本的 formula
+energy.missing_slot_cnt:
+  name: 时长缺测时段数
+  aliases:
+  - 缺测数
+  definition: 引用所选发布清单对应版本的 formula
+energy.zero_slot_cnt:
+  name: 零运行时段数
+  aliases:
+  - 零秒时段数
+  definition: 引用所选发布清单对应版本的 formula
+energy.matched_energy_wh:
+  name: 有效配对电量
+  aliases:
+  - 配对电量
+  definition: 引用所选发布清单对应版本的 formula
+energy.run_seconds:
+  name: 配对运行时长
+  aliases:
+  - 配对秒数
+  definition: 引用所选发布清单对应版本的 formula
+energy.wh_per_hour:
+  name: 单位运行小时耗电量
+  aliases:
+  - 能耗
+  - 每运行小时耗电量
+  definition: 引用所选发布清单对应版本的 formula
+energy.pair_rate:
+  name: 时段配对率
+  aliases:
+  - 配对率
+  definition: 引用所选发布清单对应版本的 formula
+energy.business_day:
+  name: 业务日期
+  aliases:
+  - 日期
+  definition: 北京时间自然日
+energy.device:
+  name: 设备
+  aliases:
+  - 资产
+  definition: 经网关与电表映射后的统一资产
+energy.zone:
+  name: 区域
+  aliases:
+  - 片区
+  definition: 用电事件发生时归属的历史区域
+energy.time_slot:
+  name: 刻钟
+  aliases:
+  - 时段
+  definition: UTC 整刻钟起点
